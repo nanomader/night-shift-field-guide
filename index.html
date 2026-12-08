@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fcfaf4">
+  <meta name="description" content="What can an engineer add when an agent can read the ticket? Prepare several tickets together, settle the decisions while people are available, and leave the agent to build changes you can check.">
+  <title>Night Shift · The agent can read the ticket without you</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="guide.css">
+  <script defer src="guide.js"></script>
+  <script defer src="example.js"></script>
+</head>
+<body id="top">
+  <a class="skip" href="#guide">Skip to the article</a>
+  <header class="mast">
+    <a class="wordmark" href="#top">Night Shift</a>
+    <nav aria-label="Article navigation"><time datetime="2026-12">December 2026</time><a href="#first-shift">Try your first shift</a></nav>
+  </header>
+  <main id="guide">
+    <article aria-labelledby="title">
+      <h1 id="title">The agent can read the ticket <em>without you</em></h1>
+      <div class="copy opening" id="idea">
+        <p>In May 2025, Fabian Stelzer imagined that AI could turn eight hours of work into three. Why would you tell your boss if the reward was another five hours of assignments? He called the time you quietly keep <strong>Dark Leisure</strong>.<a class="ref" href="https://x.com/fabianstelzer/status/1926000937702764635" aria-label="Fabian Stelzer on Dark Leisure, May 2025" title="Fabian Stelzer on Dark Leisure, May 2025">1</a></p>
+        <p>A month earlier, the <strong>AI 2027</strong> forecast pictured engineers giving tasks to coding agents over chat. On May 19, GitHub opened a public preview. You could assign an issue directly to an agent that edited code, ran tests and sent back a proposed change for review.<a class="ref" href="https://ai-2027.com/" aria-label="AI 2027, the original April 2025 scenario" title="AI 2027, the original April 2025 scenario">2</a><a class="ref" href="https://github.blog/changelog/2025-05-19-github-copilot-coding-agent-in-public-preview/" aria-label="GitHub’s public preview, May 19, 2025" title="GitHub’s public preview, May 19, 2025">3</a></p>
+        <p>In February 2026, Stripe reported merging more than 1,300 pull requests each week that its agents wrote unattended. People reviewed them.<a class="ref" href="https://stripe.dev/blog/minions-stripes-one-shot-end-to-end-coding-agents-part-2" aria-label="Stripe on its unattended coding agents" title="Stripe on its unattended coding agents">4</a> In Stack Overflow’s 2026 survey, 30% of people answering its workplace question said AI use was mostly up to each person. Another 6% said their organization used none.<a class="ref" href="https://survey.stackoverflow.co/2026/ai/data/ai-use" aria-label="Stack Overflow’s 2026 survey on AI at work" title="Stack Overflow’s 2026 survey on AI at work">5</a></p>
+        <p>The tools can change faster than your job description. METR tested leading models released from 2019 to 2025. On its software tests, the length of tasks they could finish half the time roughly doubled every seven months. METR measured length by how long a human expert needed.<a class="ref" href="https://arxiv.org/abs/2503.14499" aria-label="METR’s study of software tasks" title="METR’s study of software tasks">6</a></p>
+        <p>Suppose your team allowed a day for a Jira ticket. Fifteen minutes later, an agent opens a merge request. Finishing early is a good outcome. The ticket’s author could have passed it on with the same access. Your judgment shows up in the review. You can point to what you tried and explain why the change is ready, or where it still fails a customer.</p>
+        <p>A night shift is work you prepare well enough to leave running. Give the agent the next few tickets together. Find which can start, which depend on another change and which need a decision. Use some of that afternoon to settle product questions with the owner and design choices with the engineers they affect. Record the answers and checks, then leave the agent to build.</p>
+      </div>
+      <section class="copy chapter" id="people" aria-labelledby="people-title">
+        <h2 id="people-title">Who knows when the agent is wrong?</h2>
+        <p>A specialist who had spent ten years tuning PostgreSQL described a junior colleague fixing a slow query with Claude. Claude read the query plan, suggested changing the query and indexing only some rows, and the specialist said it worked.<a class="ref" href="https://www.reddit.com/r/ClaudeCode/comments/1xv6v7h/10_years_of_postgres_expertise_and_the_agent/" aria-label="The PostgreSQL specialist’s account" title="The PostgreSQL specialist’s account">7</a> Experience tells you what else to measure. Run the same 100,000 searches with and without that index. Do you get the same rows? What did faster reads cost when saving a new row?</p>
+      </section>
+      <section class="chapter" id="handoff" aria-labelledby="handoff-title">
+        <div class="copy">
+          <h2 id="handoff-title">How to leave a useful shift running</h2>
+          <p>Imagine you maintain the ordering website for a pizza shop in London. Four tickets cover a kitchen switch to mark a pizza sold out, a label on the menu, what happens to open baskets at checkout, and order numbers on printed kitchen slips.</p>
+          <p>Give the agent read only access to the tickets, repository, tests, relevant pages in Confluence and conversations in Slack. Before it plans or edits anything, ask for one briefing with sources you can check and the decisions people still need to make.</p>
+          <p>The code already records each pizza’s availability. The kitchen and menu can use that field. The handbook in Confluence says the kitchen must honour paid orders, so checkout has to catch a sold out item before it takes payment. <a href="https://github.com/nanomader/night-shift-field-guide/blob/main/examples/pizza-shift/shop.py">Read the practice code</a>.</p>
+          <p>Friday’s message in Slack shows why the menu and checkout tickets belong together. A customer had two pizzas in a basket when one sold out. Checkout still charged for both. A new menu label would never reach that open basket. <a href="https://github.com/nanomader/night-shift-field-guide/blob/main/examples/pizza-shift/project-notes.md">Read the handbook excerpt and Friday’s message</a>.</p>
+          <p>Should checkout remove the missing pizza and offer a smaller order, or keep both pizzas so the customer can choose? Only checkout needs the owner’s answer. The kitchen switch, menu label and printed slip are ready to plan.</p>
+        </div>
+        <figure class="wide workflow" aria-label="Preparing and reviewing the pizza shop changes">
+          <ol>
+            <li id="day">
+              <div class="scene first"><img src="assets/order-history-shift.webp" width="2172" height="724" alt="At the counter, the shop owner and an engineer read an order together."></div>
+              <div><h3>Before you leave</h3><p>The owner says, “Keep both pizzas. Say which one sold out and let the customer choose before we charge.” Record her decision. Use Friday’s order as the test and agree on what the agent may change.</p></div>
+            </li>
+            <li id="schedule">
+              <div class="scene middle"><img src="assets/order-history-shift.webp" width="2172" height="724" alt="The engineer walks outside while a desktop computer stays on."></div>
+              <div><h3>While you’re away</h3><p>The agent plans the changes, implements them in a working copy and checks each change against its ticket. If another decision comes up, it leaves the question and continues the independent work.</p></div>
+            </li>
+            <li id="return">
+              <div class="scene last"><img src="assets/order-history-shift.webp" width="2172" height="724" alt="The owner and engineer check the screen against a printed order."></div>
+              <div><h3>When you return</h3><p>Read the changes, the test results and what the agent could not check. Try Friday’s order. If checkout still charges for the missing pizza, send the change back.</p></div>
+            </li>
+          </ol>
+        </figure>
+      </section>
+      <section class="copy chapter" id="agents" aria-labelledby="agents-title">
+        <h2 id="agents-title">You manage the agents now</h2>
+        <p>These four tickets could become three merge requests, each with its own tests. Every paid order goes through one checkout function, so enforce the owner’s rule there. A second change connects the kitchen switch to the menu label. Merge the checkout change before staff can use the switch. The printed slip can be built and reviewed in parallel.</p>
+        <p>A night shift can run during lunch or on a walk. To close your laptop, run the agent on a machine that has the project and will stay awake. A weekly build check may find nothing to change. For the weekend, choose only as much work as someone can review on Monday.</p>
+      </section>
+      <div class="copy resources">
+        <details id="pizza-practice">
+          <summary>Read the pizza shop prompts and what we found</summary>
+          <p>These are the <a href="https://github.com/nanomader/night-shift-field-guide/blob/main/examples/pizza-shift/tickets.md">four fictional tickets</a> we used. At work, point the agent to your own tickets and sources and ask for draft merge requests.</p>
+          <div class="template-sheet">
+            <div class="sheet-heading"><span>Ask for one briefing</span><button type="button" data-copy="brief" hidden>Copy prompt</button></div>
+            <p class="prompt-text" id="brief">Read these tickets together. Use read only access to the repository, tests and project notes I’ve shared. For each acceptance criterion, cite the code, document or message that helps explain it. In one briefing, ask only questions whose answers would change the work. Say who can answer, which tickets must wait and which are ready. Flag anything you couldn’t read. Wait for my answers before planning or editing.</p>
+          </div>
+          <p>Check one citation yourself. In our trial the agent found three tickets ready and one decision for the owner. Once you have that answer, give it a working copy.</p>
+          <div class="template-sheet">
+            <div class="sheet-heading"><span>Give the decision and start the shift</span><button type="button" data-copy="build-prompt" hidden>Copy prompt</button></div>
+            <p class="prompt-text" id="build-prompt">If a pizza in the basket sells out, name it, keep the whole basket and take no payment. Let the customer remove it and confirm the rest. Record this decision. Plan small changes a colleague can review separately, including what can run together and the order to merge them. Implement the ready work in a local copy. Review each change against its ticket and test it. Leave the changes, results and open questions for me. I’ll decide what to merge.</p>
+          </div>
+          <p id="review">We ran <code>python3 -m unittest -v</code> in the working copy with the combined changes. The starter passed three tests while still charging for the missing pizza. Our agent’s version passed 13. Its report flagged one gap. Its tests had checked the kitchen control and checkout separately.</p>
+          <p>We tried them together. With both pizzas already in the basket, we marked mushroom sold out in the kitchen and then tried to pay. Checkout named the missing pizza, kept both items and recorded no payment. We removed the mushroom pizza and confirmed. One paid order appeared for the cheese pizza.</p>
+        </details>
+      </div>
+      <div class="copy home">
+        <p>Geoffrey Huntley asks managers to give people time at work to experiment.<a class="ref" href="https://ghuntley.com/replaced/" aria-label="Geoffrey Huntley on making time to experiment at work" title="Geoffrey Huntley on making time to experiment at work">8</a> Give a colleague an afternoon to try two designs and book time to compare them.</p>
+        <p>I made a game with AI even though game development is outside my day job. Make your nephew the hero of a game on your own street. Give the agent your photos and describe it in the language you speak at home. Can he recognize the bakery and find the missing cat?</p>
+      </div>
+      <section class="copy chapter" id="contract" aria-labelledby="first-shift">
+        <h2 id="first-shift">Try your first shift with tic tac toe</h2>
+        <p>Open an empty project folder in your coding agent. You have two tickets and a few minutes before you leave. The first builds the board and turns. The second finishes a round and starts another. Give the agent this much and see what it asks.</p>
+        <div class="template-sheet">
+          <div class="sheet-heading"><span>1. Ask for the decisions</span><button type="button" data-copy="prepare-prompt" hidden>Copy prompt</button></div>
+          <p class="prompt-text" id="prepare-prompt">I want a game of tic tac toe in my browser on localhost, using plain HTML, CSS and JavaScript. My tickets are “Take turns on a board” and “Finish a round and play again.” Read the project folder and check which tools you can use to test the game. Keep this pass read only. Use what the tickets and files already tell you. In one message, ask me only for decisions that would change what you build or how we can check it. For each, say which ticket needs the answer. Tell me what can start and what must wait. Wait for my reply before planning or editing.</p>
+        </div>
+        <details id="owner-answer">
+          <summary>Compare your briefing with ours</summary>
+          <p>Who plays O? If the computer plays, someone has to build an opponent. If two people share the keyboard, they only need a board that takes turns. The rules of tic tac toe already tell us that three in a line wins. The agent can use that rule without asking.</p>
+          <p>Our answer was “Two people share one device. X starts every round. Show whose turn it is. A win or a draw ends play. New round clears the board. We want to play with a keyboard, and refreshing the page can start a fresh game.”</p>
+          <p>With those decisions recorded, the board and turns are ready. Checking a win or a draw needs a working board. That is a dependency the agent can handle while you’re away.</p>
+        </details>
+        <p>Reply with your own decisions or use ours. Then give the agent permission to build.</p>
+        <div class="template-sheet">
+          <div class="sheet-heading"><span>2. Start the shift</span><button type="button" data-copy="run-prompt" hidden>Copy prompt</button></div>
+          <p class="prompt-text" id="run-prompt">Record my answers in contract.md with a check for each ticket. You may edit files in this folder and run local tests. Build the board and turns first. Check that playing an occupied square leaves the turn unchanged. Once that passes, add wins, draws and New round. Test the game in a browser if you can. If a new decision blocks a ticket, record the question and continue any independent work. Leave the game, the command to run it on localhost, the checks you actually ran and anything I should try myself. Leave publication to me.</p>
+        </div>
+        <figure class="practice-check" id="game-check">
+          <figcaption class="specimen-caption">3. Review the result</figcaption>
+          <div class="practice-check-body">
+            <div>
+              <h3>Can you play after someone wins?</h3>
+              <p>Play top left, middle left, top middle, center, top right. X should win. Try the empty bottom left square. It should stay empty. Choose New round. All nine squares should clear, with X to move.</p>
+              <p>Try it here, then repeat those moves in the game your agent built. <a href="examples/tic-tac-toe/index.html">Open the reference game on its own</a>.</p>
+              <noscript><p>The reference board needs JavaScript. You can still read both prompts and try these moves in your local game.</p></noscript>
+            </div>
+            <div class="game-demo" id="game-demo" hidden>
+              <p class="board-status" data-game-status role="status" aria-live="polite" aria-atomic="true">X to move.</p>
+              <div class="board" data-board role="group" aria-label="Reference tic tac toe board"></div>
+              <button class="new-round" type="button" data-new-round>New round</button>
+            </div>
+          </div>
+        </figure>
+        <details id="local-game">
+          <summary>Run your game on localhost and check the last move</summary>
+          <p>If your agent built an <code>index.html</code> and you have Python 3, run this from its folder. Open <code>http://127.0.0.1:8000/</code> in your browser. The address points to your own computer. Press <kbd>Ctrl</kbd> + <kbd>C</kbd> in the terminal when you finish.</p>
+          <pre><code>python3 -m http.server 8000 --bind 127.0.0.1</code></pre>
+          <p>Number the squares from 1 to 9, left to right, starting at the top. Play <strong>1, 2, 3, 5, 4, 6, 8, 7, 9</strong> for a draw. Start a new round and play <strong>1, 3, 2, 4, 7, 6, 9, 8, 5</strong>. The board fills up both times, but the last move in the second game wins for X.</p>
+          <p><a href="https://github.com/nanomader/night-shift-field-guide/tree/main/examples/tic-tac-toe">Read the game, example contract and two tickets on GitHub</a>.</p>
+        </details>
+        <p class="closing">At the shop, the owner decided what happens before a customer is charged. In the game, you decided who plays O. For your next shift, give the agent two real tickets and the sources it can read. Settle the decisions that need a person. Before you leave, name one thing you’ll try when you come back.</p>
+      </section>
+
+      <aside class="copy resources" aria-label="Further practice and sources">
+        <details class="coordinator-note">
+          <summary>How the same slices run in Night Shift Coordinator</summary>
+          <p>The coordinator runs small assignments, called slices, that you have already written. Each gets its own working copy. The files must already exist on <code>origin/main</code>, the shared main branch. Group independent slices together. For this game, put the board in <code>batch01_turns</code> and the endings in <code>batch02_finish</code>.</p>
+          <p>Use a disposable GitHub repository where you may review and merge changes. Set up Git, the coordinator and a Codex CLI with App Server support. Run this from the repository root.</p>
+          <pre><code>nsc run slices/ --schedule wave-dirs</code></pre>
+          <p>The standard worker can merge a proposed change. The second folder starts after the coordinator verifies every merge from the first on the shared main branch. For the local game, passing the first slice’s checks is enough.</p>
+          <p class="source"><a href="https://github.com/nanomader/night-shift-coordinator/blob/619fc42daaf9745de6df27719a5df46d4dea60e6/README.md">Read the coordinator’s execution rules</a></p>
+        </details>
+        <details id="sources">
+          <summary>Sources</summary>
+          <ol>
+            <li><a href="https://x.com/fabianstelzer/status/1926000937702764635">Fabian Stelzer on Dark Leisure, May 2025</a></li>
+            <li><a href="https://ai-2027.com/">AI 2027, the original April 2025 scenario</a></li>
+            <li><a href="https://github.blog/changelog/2025-05-19-github-copilot-coding-agent-in-public-preview/">GitHub’s public preview, May 19, 2025</a></li>
+            <li><a href="https://stripe.dev/blog/minions-stripes-one-shot-end-to-end-coding-agents-part-2">Stripe on its unattended coding agents, February 2026</a></li>
+            <li><a href="https://survey.stackoverflow.co/2026/ai/data/ai-use">Stack Overflow’s 2026 survey on AI at work</a></li>
+            <li><a href="https://arxiv.org/abs/2503.14499">METR’s study of software tasks, March 2025</a></li>
+            <li><a href="https://www.reddit.com/r/ClaudeCode/comments/1xv6v7h/10_years_of_postgres_expertise_and_the_agent/">The PostgreSQL specialist’s account</a></li>
+            <li><a href="https://ghuntley.com/replaced/">Geoffrey Huntley on making time to experiment at work</a></li>
+          </ol>
+        </details>
+        <span class="sr-only" id="copy-status" role="status" aria-live="polite"></span>
+      </aside>
+    </article>
+  </main>
+  <footer class="foot"><span>Night Shift by nanomader · <a href="https://github.com/nanomader/night-shift-field-guide/blob/main/LICENSE">MIT License</a></span><nav aria-label="Footer"><a href="https://github.com/nanomader/night-shift-field-guide">Source on GitHub</a><a href="#top">Back to top</a></nav></footer>
+</body>
+</html>

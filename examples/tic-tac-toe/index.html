@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fcfaf4">
+  <title>Tic tac toe · Night Shift</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="../../guide.css">
+  <script defer src="../../example.js"></script>
+</head>
+<body>
+  <header class="mast">
+    <a class="wordmark" href="../../index.html">Night Shift</a>
+    <nav aria-label="Game navigation"><a href="../../index.html#first-shift">Back to the exercise</a></nav>
+  </header>
+  <main class="copy game-page">
+    <h1>Tic tac toe</h1>
+    <p>Two people share this board. X starts. Choose an empty square, or use Tab and Enter to play.</p>
+    <div class="game-demo" id="game-demo" hidden>
+      <p class="board-status" data-game-status role="status" aria-live="polite" aria-atomic="true">X to move.</p>
+      <div class="board" data-board role="group" aria-label="Tic tac toe board"></div>
+      <button class="new-round" type="button" data-new-round>New round</button>
+    </div>
+    <noscript><p>Turn on JavaScript in your browser to play.</p></noscript>
+  </main>
+</body>
+</html>
