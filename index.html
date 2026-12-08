@@ -30,82 +30,74 @@
       </div>
       <section class="copy chapter" id="people" aria-labelledby="people-title">
         <h2 id="people-title">Who knows when the agent is wrong?</h2>
-        <p>A specialist who had spent ten years tuning PostgreSQL described a junior colleague fixing a slow query with Claude. Claude read the query plan, suggested changing the query and indexing only some rows, and the specialist said it worked.<a class="ref" href="https://www.reddit.com/r/ClaudeCode/comments/1xv6v7h/10_years_of_postgres_expertise_and_the_agent/" aria-label="The PostgreSQL specialist’s account" title="The PostgreSQL specialist’s account">7</a> Experience tells you what else to measure. Run the same 100,000 searches with and without that index. Do you get the same rows? What did faster reads cost when saving a new row?</p>
+        <p>A specialist who had spent ten years tuning PostgreSQL described a junior colleague fixing a slow query with Claude. Claude read the query plan, suggested changing the query and indexing only some rows, and the specialist said it worked.<a class="ref" href="https://www.reddit.com/r/ClaudeCode/comments/1xv6v7h/10_years_of_postgres_expertise_and_the_agent/" aria-label="The PostgreSQL specialist’s account" title="The PostgreSQL specialist’s account">7</a> An index can make rows easier to find and new rows more expensive to write. If you were reviewing that change, how would you check both?</p>
       </section>
       <section class="chapter" id="handoff" aria-labelledby="handoff-title">
         <div class="copy">
-          <h2 id="handoff-title">How to leave a useful shift running</h2>
-          <p>Imagine you maintain the ordering website for a pizza shop in London. Four tickets cover a kitchen switch to mark a pizza sold out, a label on the menu, what happens to open baskets at checkout, and order numbers on printed kitchen slips.</p>
-          <p>Give the agent read only access to the tickets, repository, tests, relevant pages in Confluence and conversations in Slack. Before it plans or edits anything, ask for one briefing with sources you can check and the decisions people still need to make.</p>
-          <p>The code already records each pizza’s availability. The kitchen and menu can use that field. The handbook in Confluence says the kitchen must honour paid orders, so checkout has to catch a sold out item before it takes payment. <a href="https://github.com/nanomader/night-shift-field-guide/blob/main/examples/pizza-shift/shop.py">Read the practice code</a>.</p>
-          <p>Friday’s message in Slack shows why the menu and checkout tickets belong together. A customer had two pizzas in a basket when one sold out. Checkout still charged for both. A new menu label would never reach that open basket. <a href="https://github.com/nanomader/night-shift-field-guide/blob/main/examples/pizza-shift/project-notes.md">Read the handbook excerpt and Friday’s message</a>.</p>
-          <p>Should checkout remove the missing pizza and offer a smaller order, or keep both pizzas so the customer can choose? Only checkout needs the owner’s answer. The kitchen switch, menu label and printed slip are ready to plan.</p>
+          <h2 id="handoff-title">What can I leave running before lunch?</h2>
+          <p>Imagine you maintain an order system. Support files a ticket about slow order searches. An engineer proposes an index on the order date. A third ticket asks how the index would affect the daily import of new orders. Give the agent all three tickets together.</p>
+          <p>Give it read access to the code, project notes and support conversation. Ask it to bring back what those sources tell it and what still needs a decision, all in one message. Support looks up orders placed on a given day. The handbook says the day starts at midnight UTC. The query reads every row to extract its date. An index on the exact order time already exists.</p>
         </div>
-        <figure class="wide workflow" aria-label="Preparing and reviewing the pizza shop changes">
+        <figure class="wide workflow" aria-label="Preparing, running and reviewing the order search experiment">
           <ol>
             <li id="day">
-              <div class="scene first"><img src="assets/order-history-shift.webp" width="2172" height="724" alt="At the counter, the shop owner and an engineer read an order together."></div>
-              <div><h3>Before you leave</h3><p>The owner says, “Keep both pizzas. Say which one sold out and let the customer choose before we charge.” Record her decision. Use Friday’s order as the test and agree on what the agent may change.</p></div>
+              <div class="scene first"><img src="assets/index-shift.webp" width="2172" height="724" alt="Two colleagues work through a checklist on a laptop."></div>
+              <div><h3>Before you leave</h3><p>The agent asks, “I can add the date index or use the existing time index to search between two midnights. If both speed up search, which should I prefer?” The team answers, “Both must return the same orders. Choose the one with the faster import.”</p></div>
             </li>
             <li id="schedule">
-              <div class="scene middle"><img src="assets/order-history-shift.webp" width="2172" height="724" alt="The engineer walks outside while a desktop computer stays on."></div>
-              <div><h3>While you’re away</h3><p>The agent plans the changes, implements them in a working copy and checks each change against its ticket. If another decision comes up, it leaves the question and continues the independent work.</p></div>
+              <div class="scene middle"><img src="assets/index-shift.webp" width="2172" height="724" alt="Outside the window, the engineer is on a walk. A comparison runs on the desktop."></div>
+              <div><h3>While you’re away</h3><p>The agent records the answer and tests both options against the original query. It checks which order IDs each search returns. On copies of the same data, it times the searches and measures the cost of importing new orders with each set of indexes.</p></div>
             </li>
             <li id="return">
-              <div class="scene last"><img src="assets/order-history-shift.webp" width="2172" height="724" alt="The owner and engineer check the screen against a printed order."></div>
-              <div><h3>When you return</h3><p>Read the changes, the test results and what the agent could not check. Try Friday’s order. If checkout still charges for the missing pizza, send the change back.</p></div>
+              <div class="scene last"><img src="assets/index-shift.webp" width="2172" height="724" alt="Back at the desk, the engineer and a colleague compare the results."></div>
+              <div><h3>When you return</h3><p>Check where one day ends. A search for January 1 should include the order placed at 23:59:59 that night. The order placed one second later belongs to January 2. Once the results agree, compare the cost of each option.</p></div>
             </li>
           </ol>
         </figure>
+        <div class="copy" id="review">
+          <h3>What the experiment found</h3>
+          <p>We ran this comparison in SQLite with 100,000 generated orders. All three versions returned the same order IDs for 30 different days.</p>
+          <table class="timings">
+            <caption>Median times from nine runs in memory. Imports were timed once per index setup in each run.</caption>
+            <thead><tr><th scope="col">Version</th><th scope="col">30 searches</th><th scope="col">Import 10,000 orders</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Current query</th><td>150 ms</td><td>5.8 ms</td></tr>
+              <tr><th scope="row">Add a date index</th><td>1.1 ms</td><td>10.3 ms</td></tr>
+              <tr><th scope="row">Use the existing time index</th><td>1.3 ms</td><td>5.8 ms</td></tr>
+            </tbody>
+          </table>
+          <p>The extra index gave the fastest search and the slowest import. The query that used the existing index met the team’s rule. For January 1, its start and end times are midnight UTC on January 1 and January 2.</p>
+          <pre><code>WHERE placed_at &gt;= :start
+  AND placed_at &lt;  :end</code></pre>
+        </div>
       </section>
       <section class="copy chapter" id="agents" aria-labelledby="agents-title">
         <h2 id="agents-title">You manage the agents now</h2>
-        <p>These four tickets could become three merge requests, each with its own tests. Every paid order goes through one checkout function, so enforce the owner’s rule there. A second change connects the kitchen switch to the menu label. Merge the checkout change before staff can use the switch. The printed slip can be built and reviewed in parallel.</p>
-        <p>A night shift can run during lunch or on a walk. To close your laptop, run the agent on a machine that has the project and will stay awake. A weekly build check may find nothing to change. For the weekend, choose only as much work as someone can review on Monday.</p>
+        <p>Here the work fits into two small merge requests. The first adds a test for orders placed on either side of midnight. The second changes the query and runs that test again. Close the index ticket with the measurements. Before release, check the timing on a copy of the real database.</p>
+        <p>You can leave a shift running while you eat lunch, go for a walk or sleep. If you want to close your laptop, run the agent on a machine that has the project and will stay awake. For a weekend, choose as much work as someone can review on Monday.</p>
       </section>
-      <div class="copy resources">
-        <details id="pizza-practice">
-          <summary>Try the pizza shop exercise</summary>
-          <p>Open an empty folder or a copy of the <a href="https://github.com/nanomader/night-shift-field-guide/tree/main/examples/pizza-shift">practice files</a> in your coding agent. Paste the prompt and answer as the shop owner.</p>
-          <div class="template-sheet" id="build-prompt">
-            <div class="sheet-heading"><span>Pizza shop prompt</span><button type="button" data-copy="brief" hidden>Copy prompt</button></div>
-            <pre class="prompt-text" id="brief">Implement four tickets for a fictional London pizza shop in a local Python 3 model. Use the standard library. An entry in paid_orders represents a payment.
-
-1. Kitchen staff can mark one pizza sold out and make it available again.
-2. Keep sold out pizzas on the menu, label them “Sold out” and block adding them. Customers can still add available pizzas.
-3. If a pizza sells out in an open basket, checkout must identify it and never charge for it. A customer can still pay when everything in the basket is available.
-4. Print the order number first on the kitchen slip, then one pizza per line, including repeats.
-
-In the practice file shop.py, each pizza has an availability field, but checkout copies the whole basket into a paid order. The kitchen handbook says later menu changes must leave paid orders and their slips intact. In Friday’s support message, a customer had cheese and mushroom in their basket. Mushroom sold out and checkout still charged for both. The shop owner decides what customers see.
-
-Before editing, read these notes and any practice files in the folder. In one reply, cite your evidence, say which tickets can start and ask the questions that still need a decision. Wait for my answers.
-
-After I answer, record the decisions and implement the tickets in small changes. If the folder is empty, create shop.py and test_shop.py. Test Friday’s basket using the kitchen control and checkout together. Run python3 -m unittest -v. Report what passed, what still needs checking and the order you would merge the changes. Leave merging to me.</pre>
-          </div>
-          <p>In our original trial with the practice files, three tickets could start. For checkout, the owner’s answer was “Keep both pizzas. Tell the customer which one sold out and let them choose what to remove before we charge.”</p>
-          <p id="review">We ran <code>python3 -m unittest -v</code> in the working copy. The starter passed three tests while still charging for the missing pizza. Our agent’s version passed 13. Its report flagged one gap. Its tests had checked the kitchen control and checkout separately.</p>
-          <p>We tried them together. With both pizzas already in the basket, we marked mushroom sold out in the kitchen and then tried to pay. Checkout named the missing pizza, kept both items and recorded no payment. We removed the mushroom pizza and confirmed. One paid order appeared for the cheese pizza.</p>
-        </details>
-      </div>
       <div class="copy home">
         <p>Geoffrey Huntley asks managers to give people time at work to experiment.<a class="ref" href="https://ghuntley.com/replaced/" aria-label="Geoffrey Huntley on making time to experiment at work" title="Geoffrey Huntley on making time to experiment at work">8</a> Give a colleague an afternoon to try two designs and book time to compare them.</p>
         <p>I made a game with AI even though game development is outside my day job. Make your nephew the hero of a game on your own street. Give the agent your photos and describe it in the language you speak at home. Can he recognize the bakery and find the missing cat?</p>
       </div>
       <section class="copy chapter" id="contract" aria-labelledby="first-shift">
         <h2 id="first-shift">Try your first shift with tic tac toe</h2>
-        <p>Open an empty folder in your coding agent. Paste this prompt and answer the questions in the same chat. You can then step away while the agent builds the game.</p>
+        <p>You can <a href="#game-check">play the board below</a> right here. To try the handoff yourself, open an empty folder in your coding agent. Paste this prompt, answer in the same chat and let it build your version.</p>
         <div class="template-sheet" id="run-prompt">
           <div class="sheet-heading"><span>Tic tac toe prompt</span><button type="button" data-copy="prepare-prompt" hidden>Copy prompt</button></div>
-          <pre class="prompt-text" id="prepare-prompt">Build tic tac toe in this folder with plain HTML, CSS and JavaScript. It should open offline from index.html and run on localhost. The first ticket is a 3 by 3 board with turns and keyboard controls. The second adds wins, draws and a New round button.
+          <pre class="prompt-text" id="prepare-prompt">Build tic tac toe in this folder with plain HTML, CSS and JavaScript. It should open offline from index.html and also run on localhost.
 
-Before editing, inspect the folder and check which browser tools you can use. In one message, say which work is ready and ask me about choices that change how the game plays or how you’ll test it. Wait for my answers.
+Ticket 1. Make a 3 by 3 board that works with a mouse or keyboard. X and O take turns choosing empty squares. Choosing an occupied square keeps the same player’s turn.
+Ticket 2. Three matching marks in a row, column or diagonal win. A full board with no winner is a draw. Stop play when a round ends and add a New round button.
 
-After I answer, save our decisions in contract.md and build the game locally. Check that choosing an occupied square keeps the same player’s turn before adding the round endings. Test a win, a draw and New round. Give me the localhost command and address, the results and anything I should check myself.</pre>
+Before editing, inspect this folder and your browser tools. In one message, tell me which ticket can start first and ask me about the players and how rounds should start or reset. Choose simple controls and test tools yourself. Wait for my answer.
+
+After I answer, record our decisions in contract.md and build both tickets here. Check turns before adding round endings. Test a win, a draw and New round. Give me the localhost command and address, the checks you ran and anything I still need to try.</pre>
         </div>
         <details id="owner-answer">
           <summary>What might the agent ask?</summary>
           <p>Will you pass the keyboard to a friend, or do you need a computer opponent? Imagine you played X and went first. When you choose New round, do you go first again or does your friend? Each answer changes something you can test.</p>
-          <p>For the game on this page, our reply is “Two people share one device. X starts every round. New round clears the board. Refreshing the page starts a fresh game.”</p>
+          <p>For the game on this page, our reply is “Two people share one device. X starts every round. New round can clear the board at any time. Refreshing the page starts a fresh game.”</p>
         </details>
         <figure class="practice-check" id="game-check">
           <figcaption class="specimen-caption">Review the result</figcaption>
@@ -128,20 +120,11 @@ After I answer, save our decisions in contract.md and build the game locally. Ch
           <p>If your agent built an <code>index.html</code> and you have Python 3, run this from its folder. Open <code>http://127.0.0.1:8000/</code> in your browser. The address points to your own computer. Press <kbd>Ctrl</kbd> + <kbd>C</kbd> in the terminal when you finish.</p>
           <pre><code>python3 -m http.server 8000 --bind 127.0.0.1</code></pre>
           <p>Number the squares from 1 to 9, left to right, starting at the top. Play <strong>1, 2, 3, 5, 4, 6, 8, 7, 9</strong> for a draw. Start a new round and play <strong>1, 3, 2, 4, 7, 6, 9, 8, 5</strong>. The board fills up both times, but the last move in the second game wins for X.</p>
-          <p><a href="https://github.com/nanomader/night-shift-field-guide/tree/main/examples/tic-tac-toe">Read the game, example contract and two tickets on GitHub</a>.</p>
         </details>
-        <p class="closing">At the shop, the owner decided what happens before a customer is charged. In the game, you decided who plays O. For your next shift, give the agent two real tickets and the sources it can read. Settle the decisions that need a person. Before you leave, name one thing you’ll try when you come back.</p>
+        <p class="closing">For your next shift, pick two tickets that touch the same part of a project. Give the agent the tickets and the sources it can read. While people are available, settle what counts as a good result. Leave the agent to build and test. When you come back, try the check that matters to you.</p>
       </section>
 
-      <aside class="copy resources" aria-label="Further practice and sources">
-        <details class="coordinator-note">
-          <summary>How the same slices run in Night Shift Coordinator</summary>
-          <p>The coordinator runs small assignments, called slices, that you have already written. Each gets its own working copy. The files must already exist on <code>origin/main</code>, the shared main branch. Group independent slices together. For this game, put the board in <code>batch01_turns</code> and the endings in <code>batch02_finish</code>.</p>
-          <p>Use a disposable GitHub repository where you may review and merge changes. Set up Git, the coordinator and a Codex CLI with App Server support. Run this from the repository root.</p>
-          <pre><code>nsc run slices/ --schedule wave-dirs</code></pre>
-          <p>The standard worker can merge a proposed change. The second folder starts after the coordinator verifies every merge from the first on the shared main branch. For the local game, passing the first slice’s checks is enough.</p>
-          <p class="source"><a href="https://github.com/nanomader/night-shift-coordinator/blob/619fc42daaf9745de6df27719a5df46d4dea60e6/README.md">Read the coordinator’s execution rules</a></p>
-        </details>
+      <aside class="copy resources" aria-label="Article sources">
         <details id="sources">
           <summary>Sources</summary>
           <ol>

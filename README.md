@@ -8,7 +8,7 @@ What can an engineer add when an agent can read the ticket? This free field guid
 
 Open an empty folder in your coding agent and paste the [tic tac toe prompt](https://nanomader.github.io/night-shift-field-guide/#first-shift). Answer its questions in the same chat. The agent builds and tests the game. Try the moves in the guide to check its work.
 
-The [reference game and example decisions](examples/tic-tac-toe/) are here to compare with your result. The [four pizza shop tickets](examples/pizza-shift/tickets.md) and [project notes](examples/pizza-shift/project-notes.md) accompany the workplace example in the article.
+The [workplace example](https://nanomader.github.io/night-shift-field-guide/#handoff) follows three tickets about order searches, a proposed database index and slow imports. The article includes the team's decision, the measured results and a check for orders placed at midnight. To repeat the measurement from the repository root, run `python3 examples/order-search.py`. It generates its own data and uses SQLite in memory. Timings depend on the machine.
 
 ## Run the reference on your computer
 
