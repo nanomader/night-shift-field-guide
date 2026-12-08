@@ -6,7 +6,7 @@ What can an engineer add when an agent can read the ticket? This free field guid
 
 ## Try a shift
 
-Start in an empty folder with a coding agent. Give it the first [tic tac toe prompt](https://nanomader.github.io/night-shift-field-guide/#first-shift) and answer its questions. Then give it the second prompt. Play the moves in the guide to review the game it built.
+Try the [tic tac toe briefing](https://nanomader.github.io/night-shift-field-guide/#first-shift) in a fresh chat. Answer the questions and take the resulting build prompt to a coding agent with an empty game folder. You can also use the guide’s complete build prompt for two people sharing a device. Play the moves in the guide to review the result.
 
 The [reference game and example decisions](examples/tic-tac-toe/) are here to compare with your result. The [four pizza shop tickets](examples/pizza-shift/tickets.md) and [project notes](examples/pizza-shift/project-notes.md) accompany the workplace example in the article.
 

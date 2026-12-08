@@ -66,17 +66,37 @@
       <div class="copy resources">
         <details id="pizza-practice">
           <summary>Read the pizza shop prompts and what we found</summary>
-          <p>These are the <a href="https://github.com/nanomader/night-shift-field-guide/blob/main/examples/pizza-shift/tickets.md">four fictional tickets</a> we used. At work, point the agent to your own tickets and sources and ask for draft merge requests.</p>
+          <p>Either prompt works in a fresh chat. The briefing includes the tickets and source notes. The build prompt includes the shop owner’s decision. You can also <a href="https://github.com/nanomader/night-shift-field-guide/tree/main/examples/pizza-shift">inspect the original practice files</a>.</p>
           <div class="template-sheet">
             <div class="sheet-heading"><span>Ask for one briefing</span><button type="button" data-copy="brief" hidden>Copy prompt</button></div>
-            <p class="prompt-text" id="brief">Read these tickets together. Use read only access to the repository, tests and project notes I’ve shared. For each acceptance criterion, cite the code, document or message that helps explain it. In one briefing, ask only questions whose answers would change the work. Say who can answer, which tickets must wait and which are ready. Flag anything you couldn’t read. Wait for my answers before planning or editing.</p>
+            <pre class="prompt-text" id="brief">Give me a written briefing on four tickets for a fictional London pizza shop with a small Python model. Keep this pass read only.
+
+1. Kitchen staff can mark one pizza sold out and make it available again.
+2. Keep sold out pizzas on the menu, label them “Sold out” and block adding them. Customers can still add available pizzas.
+3. If a pizza sells out in an open basket, checkout must identify it and never charge for it. A customer can still pay when everything in the basket is available.
+4. Print the order number first on the kitchen slip, then one pizza per line, including repeats.
+
+The code in shop.py records availability for each pizza, but checkout copies the whole basket into a paid order. The kitchen handbook says later menu changes must leave paid orders and their slips intact. In Friday’s support message, a customer had cheese and mushroom in their basket. Mushroom sold out and checkout still charged for both. The shop owner decides what customers see.
+
+Use those notes as evidence. If you also have the practice files, read shop.py and its tests. In one reply, cite what you know about each ticket and say what can start and what must wait. Give me the remaining questions together and say who can answer each one. Wait for my reply.
+
+After I answer, turn the tickets, my decisions and the checks into one build prompt for a fresh coding chat. Keep the files untouched unless I also ask you to build.</pre>
           </div>
-          <p>Check one citation yourself. In our trial the agent found three tickets ready and one decision for the owner. Once you have that answer, give it a working copy.</p>
+          <p>Check one citation yourself. In our original trial with the practice files, the agent found three tickets ready and one choice for the owner. The next prompt uses her answer.</p>
           <div class="template-sheet">
             <div class="sheet-heading"><span>Give the decision and start the shift</span><button type="button" data-copy="build-prompt" hidden>Copy prompt</button></div>
-            <p class="prompt-text" id="build-prompt">If a pizza in the basket sells out, name it, keep the whole basket and take no payment. Let the customer remove it and confirm the rest. Record this decision. Plan small changes a colleague can review separately, including what can run together and the order to merge them. Implement the ready work in a local copy. Review each change against its ticket and test it. Leave the changes, results and open questions for me. I’ll decide what to merge.</p>
+            <pre class="prompt-text" id="build-prompt">Build a local Python 3 model of a pizza shop using the standard library. Work in a copy of the pizza exercise if you have it. In an empty project, create shop.py and test_shop.py. A basket lists pizza names. Each paid order has a number and a copy of the confirmed basket. Adding it to paid_orders stands for taking payment.
+
+1. Let kitchen staff mark one pizza sold out and later restore it.
+2. Keep sold out pizzas visible on the menu with a “Sold out” label. Only available pizzas can be added.
+3. Recheck the basket at checkout. The owner’s decision is to name any pizza that sold out, keep the entire basket and take no payment. Let the customer remove that pizza and confirm the rest.
+4. Print the order number first, then one pizza per line, including repeats. Later stock changes must preserve paid orders and their slips.
+
+Test the kitchen and checkout together. Put cheese and mushroom in a basket, mark mushroom sold out in the kitchen and try to pay. Expect both items still in the basket and zero paid orders. Remove mushroom and confirm. Expect exactly one paid order for cheese.
+
+Record the decision, implement the four tickets in small changes and run python3 -m unittest -v in the model folder. If a ticket needs another decision, leave the question and continue any independent work. Report the results, remaining gaps and the order you would merge the changes. Leave merging to me.</pre>
           </div>
-          <p id="review">We ran <code>python3 -m unittest -v</code> in the working copy with the combined changes. The starter passed three tests while still charging for the missing pizza. Our agent’s version passed 13. Its report flagged one gap. Its tests had checked the kitchen control and checkout separately.</p>
+          <p id="review">In that original trial we ran <code>python3 -m unittest -v</code> in the working copy. The starter passed three tests while still charging for the missing pizza. Our agent’s version passed 13. Its report flagged one gap. Its tests had checked the kitchen control and checkout separately.</p>
           <p>We tried them together. With both pizzas already in the basket, we marked mushroom sold out in the kitchen and then tried to pay. Checkout named the missing pizza, kept both items and recorded no payment. We removed the mushroom pizza and confirmed. One paid order appeared for the cheese pizza.</p>
         </details>
       </div>
@@ -86,21 +106,31 @@
       </div>
       <section class="copy chapter" id="contract" aria-labelledby="first-shift">
         <h2 id="first-shift">Try your first shift with tic tac toe</h2>
-        <p>Open an empty project folder in your coding agent. You have two tickets and a few minutes before you leave. The first builds the board and turns. The second finishes a round and starts another. Give the agent this much and see what it asks.</p>
+        <p>Open a fresh chat in your coding agent. Try the briefing first. Your answers should leave you with a message another agent could build from. If you want to go straight to a game, the second prompt has our answers built in.</p>
         <div class="template-sheet">
           <div class="sheet-heading"><span>1. Ask for the decisions</span><button type="button" data-copy="prepare-prompt" hidden>Copy prompt</button></div>
-          <p class="prompt-text" id="prepare-prompt">I want a game of tic tac toe in my browser on localhost, using plain HTML, CSS and JavaScript. My tickets are “Take turns on a board” and “Finish a round and play again.” Read the project folder and check which tools you can use to test the game. Keep this pass read only. Use what the tickets and files already tell you. In one message, ask me only for decisions that would change what you build or how we can check it. For each, say which ticket needs the answer. Tell me what can start and what must wait. Wait for my reply before planning or editing.</p>
+          <pre class="prompt-text" id="prepare-prompt">Give me a written briefing for a game of tic tac toe in a browser on localhost, using plain HTML, CSS and JavaScript. There are two tickets. The first lets players take turns on a 3 by 3 board. The second ends a round and lets them start another.
+
+If you have a project folder, inspect it read only and check which browser tools you can use. An empty folder is fine. In your first reply, ask the few questions that change what you would build or test. Describe each choice in terms of what a player would do. Say which ticket needs the answer, what can start and what must wait. Stop and let me answer.
+
+After I answer, write one complete build prompt I can paste into a fresh coding chat. Include the game, my decisions, both tickets in order, permission to edit and test locally, a check for each ticket and what the builder should report. Keep the files untouched unless my reply also asks you to start building.</pre>
         </div>
         <details id="owner-answer">
           <summary>Compare your briefing with ours</summary>
-          <p>Who plays O? If the computer plays, someone has to build an opponent. If two people share the keyboard, they only need a board that takes turns. The rules of tic tac toe already tell us that three in a line wins. The agent can use that rule without asking.</p>
+          <p>Will you pass the keyboard to a friend, or do you need a computer opponent? Imagine you played X and went first. When you choose New round, do you go first again or does your friend? Each answer changes something you can test.</p>
           <p>Our answer was “Two people share one device. X starts every round. Show whose turn it is. A win or a draw ends play. New round clears the board. We want to play with a keyboard, and refreshing the page can start a fresh game.”</p>
           <p>With those decisions recorded, the board and turns are ready. Checking a win or a draw needs a working board. That is a dependency the agent can handle while you’re away.</p>
         </details>
-        <p>Reply with your own decisions or use ours. Then give the agent permission to build.</p>
+        <p>Take the build prompt with <em>your</em> choices to a fresh coding chat. To let the same agent work while you’re away, you can include “Start building” with your answers. To try our version directly, paste the prompt below into a coding agent with an empty game folder.</p>
         <div class="template-sheet">
-          <div class="sheet-heading"><span>2. Start the shift</span><button type="button" data-copy="run-prompt" hidden>Copy prompt</button></div>
-          <p class="prompt-text" id="run-prompt">Record my answers in contract.md with a check for each ticket. You may edit files in this folder and run local tests. Build the board and turns first. Check that playing an occupied square leaves the turn unchanged. Once that passes, add wins, draws and New round. Test the game in a browser if you can. If a new decision blocks a ticket, record the question and continue any independent work. Leave the game, the command to run it on localhost, the checks you actually ran and anything I should try myself. Leave publication to me.</p>
+          <div class="sheet-heading"><span>2. Build the game with our answers</span><button type="button" data-copy="run-prompt" hidden>Copy prompt</button></div>
+          <pre class="prompt-text" id="run-prompt">Build tic tac toe for two people sharing one device. Use plain HTML, CSS and JavaScript in an empty local game folder, with index.html as the entry point. The game must work offline and on localhost. You may edit local files and run local tests.
+
+Ticket 1. Make a 3 by 3 board with buttons that work with a mouse or keyboard. Label each square with its position and contents. X starts every round. Alternate turns only after a move into an empty square and show who plays next. Play top left and then center. Expect X and O. Try top left again. Both marks should stay put and it should still be X’s turn.
+
+Ticket 2. Once turns work, add wins across rows, columns and diagonals. A win on the ninth square still counts. A full board with no winner is a draw. Announce the result and ignore further moves until New round clears the board and starts with X. Refreshing starts a fresh game too.
+
+Record these decisions in contract.md. Try a win, a draw, a move after the game ends and a reset. Use a browser if available. If a new decision blocks a ticket, leave the question and continue any independent work. Return the changed files, the localhost command and address, the checks you ran and anything I should still try. Leave publishing to me.</pre>
         </div>
         <figure class="practice-check" id="game-check">
           <figcaption class="specimen-caption">3. Review the result</figcaption>

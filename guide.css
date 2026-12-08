@@ -99,7 +99,7 @@ code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
 .template-sheet { margin-block: .72rem 1.2rem; }
 .prompt-text {
   margin: 0; padding: .85rem 1.1rem; border-left: 2px solid #ad8b68;
-  background: var(--tint); font-size: 1.05rem; line-height: 1.5;
+  background: var(--tint); font: 1.05rem/1.5 var(--sans);
 }
 .departure-checks { width: 100%; margin: 0 0 1.15rem; border-collapse: collapse; font-variant-numeric: tabular-nums; }
 .departure-checks th, .departure-checks td { padding: .44rem .5rem .44rem 0; text-align: left; border-bottom: 1px solid var(--rule); }
