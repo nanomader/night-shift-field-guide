@@ -2,7 +2,7 @@
 
 Play the [reference game](https://nanomader.github.io/night-shift-field-guide/examples/tic-tac-toe/) or open this folder’s `index.html` in a browser from a local checkout. The board and the example embedded in the guide use the same JavaScript.
 
-To build your own version, open an empty folder in your coding agent and paste the [game prompt](https://nanomader.github.io/night-shift-field-guide/#first-shift). Answer its questions in the same chat. The agent uses your decisions to build and test the game.
+To build your own version, open an empty folder in your coding agent and paste the [game prompt](https://nanomader.github.io/night-shift-field-guide/#prepare-prompt). Answer its questions in the same chat. The agent uses your decisions to build and test the game.
 
 Compare your game with our [decisions](contract.md), the [board and turns ticket](slices/batch01_turns/01_board.md) and the [endings ticket](slices/batch02_finish/02_result.md). Try the win and draw in the second ticket in both games.
 

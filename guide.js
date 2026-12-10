@@ -3,6 +3,10 @@
 function revealLinkedSection() {
   const target = document.getElementById(window.location.hash.slice(1));
   if (!target) return;
+  if (target.matches(".moved-exercise a")) {
+    window.location.replace(target.href);
+    return;
+  }
 
   let opened = false;
   for (let section = target.closest("details"); section; section = section.parentElement.closest("details")) {

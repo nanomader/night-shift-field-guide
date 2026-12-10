@@ -6,9 +6,9 @@ What can an engineer add when an agent can read the ticket? This free field guid
 
 ## Try a shift
 
-Open a project you know and use the [first shift prompt](https://nanomader.github.io/night-shift-field-guide/#first-shift) with requests of your own. Choose local changes or name the repositories where the agent may open draft merge requests. It compares the plans and brings you the decisions the sources leave open. Once those are settled, it can build and test the ready changes while you’re away. The guide also includes a complete prompt for an order search experiment you can run in an empty folder with Python 3, and a smaller tic tac toe exercise.
+Open a project you know and use the [first shift prompt](https://nanomader.github.io/night-shift-field-guide/#first-shift) with tickets of your own. Choose local changes or name the repositories where the agent may open draft pull requests. It compares the plans and brings you the decisions the sources leave open. Once you settle those, it can build and test the ready changes while you’re away. To try the workflow in an empty folder, use the [optional tic tac toe exercise](https://nanomader.github.io/night-shift-field-guide/#family-game).
 
-The [database example](https://nanomader.github.io/night-shift-field-guide/#order-search) follows two requests about faster order searches and the cost of a new index during imports. The article includes the decision we tested, the measured results and a check for orders placed at midnight. To repeat the measurement from the repository root, run `python3 examples/order-search.py`. It generates its own data and uses SQLite in memory. Timings depend on the machine.
+The [separate SQLite exercise](https://nanomader.github.io/night-shift-field-guide/examples/order-search.html) follows 2 requests about faster order searches and the cost of a new index during imports. It includes a complete practice prompt, the measured results and a check for orders placed at midnight. Open `examples/order-search.html` in a browser to read it offline. To repeat the measurement from the repository root, run `python3 examples/order-search.py`. It generates its own data and uses SQLite in memory. Timings depend on the machine.
 
 ## Run the reference on your computer
 

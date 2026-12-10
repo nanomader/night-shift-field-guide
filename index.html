@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#fcfaf4">
-  <meta name="description" content="Give an agent your tickets and project sources. Settle the open decisions together, then leave it to build, test and open draft merge requests for your review.">
+  <meta name="description" content="Give an agent your tickets and project sources. Settle the open decisions together, then leave it to build, test and open draft pull requests for your review.">
   <title>Night Shift · The agent can read the ticket without you</title>
   <link rel="icon" href="data:,">
   <link rel="stylesheet" href="guide.css">
@@ -15,15 +15,41 @@
   <a class="skip" href="#guide">Skip to the article</a>
   <header class="mast">
     <a class="wordmark" href="#top">Night Shift</a>
-    <nav aria-label="Article navigation"><time datetime="2026-12">December 2026</time><a href="#first-shift">Try your first shift</a></nav>
+    <time datetime="2026-12">December 2026</time>
   </header>
+  <!-- Keep published links to the separate exercise working without JavaScript. -->
+  <div class="copy moved-exercise">
+    <a id="sqlite-trial" href="examples/order-search.html#sqlite-trial">SQLite trial results</a>
+    <a id="order-search" href="examples/order-search.html#order-search">Order searches in SQLite</a>
+    <a id="order-search-requests" href="examples/order-search.html#order-search-requests">The order search requests</a>
+    <a id="comparison-rule" href="examples/order-search.html#comparison-rule">The rule for comparing queries</a>
+    <a id="review" href="examples/order-search.html#review">The results of the order search experiment</a>
+    <a id="experiment-results" href="examples/order-search.html#experiment-results">What the experiment found</a>
+    <a id="matching-orders" href="examples/order-search.html#matching-orders">Checking which orders matched</a>
+    <a id="date-range" href="examples/order-search.html#date-range">The date range for the search</a>
+    <a id="reviewing-the-query" href="examples/order-search.html#reviewing-the-query">Reviewing the query changes</a>
+    <a id="order-shift" href="examples/order-search.html#order-shift">Trying the order search experiment</a>
+    <a id="sample-order-setup" href="examples/order-search.html#sample-order-setup">Setting up the order search exercise</a>
+    <a id="order-search-and-imports" href="examples/order-search.html#order-search-and-imports">The order search and import exercise</a>
+    <a id="orders-prompt" href="examples/order-search.html#orders-prompt">The order search prompt</a>
+    <a id="sample-order-decision" href="examples/order-search.html#sample-order-decision">The decision for the order search</a>
+    <a id="sample-order-result" href="examples/order-search.html#sample-order-result">The result of the order search exercise</a>
+  </div>
   <main id="guide">
     <article aria-labelledby="title">
-      <h1 id="title"><a href="#title">The agent can read the ticket <em>without you</em></a></h1>
+      <h1 id="title" class="guide-title"><a href="#title">The agent can read the ticket <em>without you</em></a></h1>
+      <div class="copy contents" id="contents">
+        <p>About 6 min to read</p>
+        <nav id="contents-links" aria-label="Article sections">
+          <a href="#night-shift">How a shift works</a>
+          <a href="#agents-title">Your role</a>
+          <a href="#first-shift">Try it on your tickets</a>
+        </nav>
+      </div>
       <div class="copy opening" id="idea">
-        <p id="night-shift">A <strong>night shift</strong> is work you prepare so an AI agent can finish it without needing another answer from you or your team. You can go to lunch or take the train home while it builds the changes, runs the tests and opens draft merge requests for you to review.<a class="permalink" href="#night-shift" aria-label="Link to the night shift definition">¶</a></p>
+        <p id="night-shift">A <strong>night shift</strong> is work you prepare so an AI agent can finish it without needing another answer from you or your team. You can go to lunch or take the train home while it builds the changes, runs the tests and opens draft pull requests for you to review.<a class="permalink" href="#night-shift" aria-label="Link to the night shift definition">¶</a></p>
         <p id="day-shift">Suppose you start your day shift with 10 tickets. You have 8 hours to prepare the work while your team is available to answer questions. Give an agent the tickets, their acceptance criteria and read access to the code, tests, project docs and relevant team conversations. Before editing, have it sketch a plan and a check for each ticket, then compare the plans. To write a check, the agent has to say what should happen. That can uncover a decision nobody has written down.<a class="permalink" href="#day-shift" aria-label="Link to the day shift paragraph">¶</a></p>
-        <p id="open-questions">Where the agent would have to guess, have it look for an existing answer first. Ask for the remaining questions in a single briefing. For each, it should show what it found, which tickets need the answer and what it would build or test differently. Make the decisions you own and take the others to the right people while they’re available. Record each answer with the tickets it settles.<a class="permalink" href="#open-questions" aria-label="Link to the paragraph on open questions">¶</a></p>
+        <p id="open-questions">Where the agent would have to guess, have it look for an existing answer first. <strong>Ask for the remaining questions in a single briefing.</strong> For each, it should show what it found, which tickets need the answer and what it would build or test differently. Make the decisions you own and take the others to the right people while they’re available. Record each answer with the tickets it settles.<a class="permalink" href="#open-questions" aria-label="Link to the paragraph on open questions">¶</a></p>
         <p id="parallel-tickets">Before coding agents, you usually picked up a ticket, traced the code and tested your change before moving on to the next ticket. Today you can give independent tickets to different agents and run them at the same time. In February 2026, Stripe reported merging more than 1,300 pull requests a week written by unattended agents. People reviewed the changes.<a class="ref" href="https://stripe.dev/blog/minions-stripes-one-shot-end-to-end-coding-agents-part-2" aria-label="Stripe on its unattended coding agents" title="Stripe on its unattended coding agents">1</a><a class="permalink" href="#parallel-tickets" aria-label="Link to the paragraph on working on several tickets">¶</a></p>
       </div>
       <section class="chapter" id="handoff" aria-labelledby="handoff-title">
@@ -37,7 +63,7 @@
           <ol>
             <li id="day">
               <div class="scene first"><img src="assets/index-shift.webp" width="2172" height="724" alt="Colleagues work through a checklist on a laptop."></div>
-              <div><h3 id="before-you-leave"><a href="#before-you-leave">Before you leave</a></h3><p>Give the agent the tickets, docs, team notes and a workspace for building and testing. Have it sketch a check for each ticket, look up missing rules and bring you the open questions together. Settle them with the right people and link each answer to the tickets it affects. Name the repositories for draft merge requests. A server that runs 24/7 lets the job continue after you close your laptop.</p></div>
+              <div><h3 id="before-you-leave"><a href="#before-you-leave">Before you leave</a></h3><p>Give the agent the tickets, docs, team notes and a workspace for building and testing. Have it sketch a check for each ticket, look up missing rules and bring you the open questions together. Settle them with the right people and link each answer to the tickets it affects. Name the repositories for draft pull requests. A server that runs 24/7 lets the job continue after you close your laptop.</p></div>
             </li>
             <li id="schedule">
               <div class="scene middle"><img src="assets/index-shift.webp" width="2172" height="724" alt="Outside the window, the engineer is on a walk. A comparison runs on the desktop."></div>
@@ -45,58 +71,40 @@
             </li>
             <li id="return">
               <div class="scene last"><img src="assets/index-shift.webp" width="2172" height="724" alt="Back at the desk, the engineer and a colleague compare the results."></div>
-              <div><h3 id="when-you-return"><a href="#when-you-return">When you return</a></h3><p>Open the draft merge requests. Each should link to the tickets it covers and show how the agent tested their acceptance criteria. Review the changes and the test results, then decide what to merge. For any unfinished ticket, the report should tell you what stopped it.</p></div>
+              <div><h3 id="when-you-return"><a href="#when-you-return">When you return</a></h3><p>Open the draft pull requests. Each should link to the tickets it covers and show how the agent tested their acceptance criteria. Review the changes and the test results, then <strong>decide what to merge</strong>. For any unfinished ticket, the report should tell you what stopped it.</p></div>
             </li>
           </ol>
         </figure>
       </section>
       <section class="copy chapter" id="agents" aria-labelledby="agents-title">
-        <h2 id="agents-title"><a href="#agents-title">What is changing about the engineer’s job?</a></h2>
-        <p id="15-minute-ticket">Suppose an agent turns a ticket into a change ready for review in 15 minutes. If your product owner or tech lead wrote the ticket and its acceptance criteria, they could hand it directly to an agent with the same project access. When your agent finishes the first ticket after you’ve gone home, can it start the next one?<a class="permalink" href="#15-minute-ticket" aria-label="Link to the 15 minute ticket">¶</a></p>
+        <h2 id="agents-title"><a href="#agents-title">How is your job changing?</a></h2>
+        <p id="15-minute-ticket">Suppose you give an agent a ticket and it opens a pull request 15 minutes later. With the same project access, the product owner or tech lead who wrote the ticket could send it directly to the agent. Now look at the rest of the sprint. Which tickets could the agent finish after you go home, and which still need a decision?<a class="permalink" href="#15-minute-ticket" aria-label="Link to the 15 minute ticket">¶</a></p>
         <p id="evenings-and-weekends">There are 16 hours between 5 pm and 9 am the next morning. From 5 pm on Friday to 9 am on Monday, there are 64. A question that would take 5 minutes to settle on Friday can leave several tickets waiting all weekend.<a class="permalink" href="#evenings-and-weekends" aria-label="Link to the paragraph on evenings and weekends">¶</a></p>
-        <p id="unblock-the-work">Your job before you leave is to unblock the work. Once the agent has read the tickets, code, docs and team discussions, ask it, “What do you still need us to decide before you can build and test these changes? Which tickets depend on each answer?” Settle those questions while the right people are available.<a class="permalink" href="#unblock-the-work" aria-label="Link to the paragraph on unblocking work">¶</a></p>
-        <p id="monday-review">For a weekend run, choose a batch you can review on Monday. Start the ready work on a machine that stays on, then close your laptop. When you return, look at the draft changes, their test results and what held up any unfinished ticket. For your next budget discussion, track which changes you accept, how long review takes and what needs fixing later.<a class="permalink" href="#monday-review" aria-label="Link to the paragraph on Monday review">¶</a></p>
+        <h3 id="unblock-the-work"><a href="#unblock-the-work">Your job before you leave is to unblock the work</a></h3>
+        <p id="decisions-before-you-leave">Once your agent has read the code, tickets and team notes, ask it, “What do you still need us to decide, and which tickets depend on each answer?” Settle those questions while the right people are available and record their answers. Your agents can then build and test the ready tickets while you sleep.<a class="permalink" href="#decisions-before-you-leave" aria-label="Link to settling decisions before you leave">¶</a></p>
+        <p id="monday-review">For a weekend run, choose a batch you can review on Monday. Start the ready work on a machine that stays on, then close your laptop. When you return, look at the draft pull requests, their test results and what held up any unfinished ticket. For your next budget discussion, track which changes you accept, how long review takes and what needs fixing later.<a class="permalink" href="#monday-review" aria-label="Link to the paragraph on Monday review">¶</a></p>
+        <h3 id="saved-time"><a href="#saved-time">Who gets the time you save?</a></h3>
         <p id="dark-leisure">In May 2025, Fabian Stelzer imagined doing 8 hours of work in 3 hours. He called the hours you quietly keep <strong>Dark Leisure</strong>.<a class="ref" href="https://x.com/fabianstelzer/status/1926000937702764635" aria-label="Fabian Stelzer on Dark Leisure, May 2025" title="Fabian Stelzer on Dark Leisure, May 2025">2</a> A reader in a later discussion about automating support tickets described their own arrangement. Their employer or client gets what they call the “2x” gain. Their hobby projects get the “10x.”<a class="ref" href="https://x.com/schlaustronics/status/2130761830364549397" aria-label="schlaustronics on using AI at work and at home" title="schlaustronics on using AI at work and at home">3</a><a class="permalink" href="#dark-leisure" aria-label="Link to the Dark Leisure paragraph">¶</a></p>
         <p id="sharing-the-gain">Your team sees the ticket you finished in 15 minutes. At home, you might set 3 experiments running and check the results after breakfast. What would make you want to show a colleague how you did it? Think about the last time someone saved your team an afternoon. Did they get a say in how to use it?<a class="permalink" href="#sharing-the-gain" aria-label="Link to the paragraph on sharing time savings">¶</a></p>
         <p id="output-and-pay">Economic historian Robert Allen compared output and pay in Britain from 1780 to 1840. In the estimates he used, output per worker rose 46% and wages adjusted for prices rose 12%.<a class="ref" href="https://www.nuff.ox.ac.uk/Users/Allen/engelspause.pdf" aria-label="Robert Allen on output and real wages in Britain" title="Robert Allen on output and real wages in Britain">4</a> On your team, the time you save could mean a shorter day, more time for review or another ticket. You can discuss which of those you want.<a class="permalink" href="#output-and-pay" aria-label="Link to the paragraph on output and pay">¶</a></p>
-        <p id="ai-2027">In April 2025, the <strong>AI 2027</strong> forecast pictured engineers giving tasks to coding agents over chat.<a class="ref" href="https://ai-2027.com/" aria-label="AI 2027, the original April 2025 scenario" title="AI 2027, the original April 2025 scenario">5</a> In May, GitHub opened a public preview in which an agent could take an issue, edit code, run tests and propose a change for review.<a class="ref" href="https://github.blog/changelog/2025-05-19-github-copilot-coding-agent-in-public-preview/" aria-label="GitHub’s public preview, May 19, 2025" title="GitHub’s public preview, May 19, 2025">6</a><a class="permalink" href="#ai-2027" aria-label="Link to the AI 2027 paragraph">¶</a></p>
+      </section>
+      <section class="copy chapter" aria-labelledby="capability-and-adoption">
+        <h2 id="capability-and-adoption"><a href="#capability-and-adoption">What can agents do, and who uses them?</a></h2>
+        <p id="ai-2027">Tools can change faster than a job description. In April 2025, the <strong>AI 2027</strong> forecast pictured engineers giving tasks to coding agents over chat.<a class="ref" href="https://ai-2027.com/" aria-label="AI 2027, the original April 2025 scenario" title="AI 2027, the original April 2025 scenario">5</a> In May, GitHub opened a public preview in which an agent could take an issue, edit code, run tests and propose a change for review.<a class="ref" href="https://github.blog/changelog/2025-05-19-github-copilot-coding-agent-in-public-preview/" aria-label="GitHub’s public preview, May 19, 2025" title="GitHub’s public preview, May 19, 2025">6</a><a class="permalink" href="#ai-2027" aria-label="Link to the AI 2027 paragraph">¶</a></p>
         <p id="adoption-at-work">In Stack Overflow’s 2026 survey, about 3 in 10 respondents to the workplace question said their organization mostly left AI use up to each person.<a class="ref" href="https://survey.stackoverflow.co/2026/ai/data/ai-use" aria-label="Stack Overflow’s 2026 survey on AI at work" title="Stack Overflow’s 2026 survey on AI at work">7</a><a class="permalink" href="#adoption-at-work" aria-label="Link to the workplace adoption survey">¶</a></p>
-        <p id="task-length">Tools can change faster than a job description. METR studied leading models released from 2019 to 2025. On its software tests, the length of tasks the models could finish half the time roughly doubled every 7 months. METR measured length by the time a human expert needed.<a class="ref" href="https://arxiv.org/abs/2503.14499" aria-label="METR’s study of software tasks" title="METR’s study of software tasks">8</a><a class="permalink" href="#task-length" aria-label="Link to the paragraph on task length">¶</a></p>
+        <p id="task-length">METR studied leading models released from 2019 to 2025. On its software tests, the length of tasks the models could finish half the time roughly doubled every 7 months. METR measured length by the time a human expert needed.<a class="ref" href="https://arxiv.org/abs/2503.14499" aria-label="METR’s study of software tasks" title="METR’s study of software tasks">8</a><a class="permalink" href="#task-length" aria-label="Link to the paragraph on task length">¶</a></p>
       </section>
       <section class="copy chapter" id="people" aria-labelledby="people-title">
         <h2 id="people-title"><a href="#people-title">Who knows when the agent is wrong?</a></h2>
         <p id="postgresql-experience">A specialist who had spent 10 years tuning PostgreSQL described a junior colleague fixing a slow query with Claude. Claude read the query plan, suggested changing the query and indexing only some rows, and the specialist said it worked.<a class="ref" href="https://www.reddit.com/r/ClaudeCode/comments/1xv6v7h/10_years_of_postgres_expertise_and_the_agent/" aria-label="The PostgreSQL specialist’s account" title="The PostgreSQL specialist’s account">9</a> A new index can also slow down saving new rows. Knowing to check both is part of what an experienced engineer brings to the review.<a class="permalink" href="#postgresql-experience" aria-label="Link to the PostgreSQL specialist’s account">¶</a></p>
-        <p id="sqlite-trial">In a SQLite trial with 100,000 sample orders, 2 changes each cut the time for 30 searches from 150 ms to under 2 ms. Adding a date index also slowed an import from 5.8 ms to 10.3 ms. Rewriting the query to use the existing index kept the import at 5.8 ms.<a class="permalink" href="#sqlite-trial" aria-label="Link to the SQLite trial results">¶</a></p>
-        <details id="order-search">
-          <summary>A worked example with 100,000 generated orders<a class="permalink" href="#order-search-requests" aria-label="Link to the worked order search example">#</a></summary>
-          <p id="order-search-requests">Suppose you get 2 requests about an orders database. Support wants faster searches for orders placed on a given day. The team that imports orders wants to know what a new date index would cost. A day starts at midnight UTC, and the database already has an index on the exact order time.<a class="permalink" href="#order-search-requests" aria-label="Link to the order search requests">¶</a></p>
-          <p id="comparison-rule">Decide how you’ll choose before you run the experiment. Here, both changes have to return the same orders. If both speed up search, choose the one with the faster import.<a class="permalink" href="#comparison-rule" aria-label="Link to the rule for choosing a query">¶</a></p>
-          <div id="review">
-            <h3 id="experiment-results"><a href="#experiment-results">What the experiment found</a></h3>
-            <p id="matching-orders">In the SQLite trial, all 3 versions returned the same order IDs for 30 different days.<a class="permalink" href="#matching-orders" aria-label="Link to the check for matching orders">¶</a></p>
-            <table class="timings">
-              <caption>Median times from 9 runs in memory. Imports were timed once per index setup in each run.</caption>
-              <thead><tr><th scope="col">Version</th><th scope="col">30 searches</th><th scope="col">Import 10,000 orders</th></tr></thead>
-              <tbody>
-                <tr><th scope="row">Current query</th><td>150 ms</td><td>5.8 ms</td></tr>
-                <tr><th scope="row">Add a date index</th><td>1.1 ms</td><td>10.3 ms</td></tr>
-                <tr><th scope="row">Use the existing time index</th><td>1.3 ms</td><td>5.8 ms</td></tr>
-              </tbody>
-            </table>
-            <p id="date-range">To use the existing index, search from the start of the day up to the start of the next. For January 1, the bounds are midnight UTC on January 1 and January 2.<a class="permalink" href="#date-range" aria-label="Link to the date range for the existing index">¶</a></p>
-            <pre><code>WHERE placed_at &gt;= :start
-  AND placed_at &lt;  :end</code></pre>
-            <p id="reviewing-the-query">You can send 2 small changes for review. The first adds a check at midnight. The order placed at 23:59:59 belongs to January 1 and the order 1 second later belongs to January 2. The second changes the query and runs that check again. Before release, check the timing on a copy of the real database.<a class="permalink" href="#reviewing-the-query" aria-label="Link to the paragraph on reviewing the query changes">¶</a></p>
-          </div>
-        </details>
         <p id="time-to-experiment">Geoffrey Huntley argues that managers should make time at work for people to experiment with AI. He suggests building a simple coding agent and explaining how it works.<a class="ref" href="https://ghuntley.com/replaced/" aria-label="Geoffrey Huntley on making time to experiment at work" title="Geoffrey Huntley on making time to experiment at work">10</a> A team could use an afternoon to prepare its first shift and book time to review what comes back.<a class="permalink" href="#time-to-experiment" aria-label="Link to the paragraph on time to experiment">¶</a></p>
       </section>
       <section class="copy chapter" id="contract" aria-labelledby="first-shift">
         <h2 id="first-shift"><a href="#first-shift">Try a shift on your own tickets</a></h2>
-        <p id="using-the-prompt">Open your project in a coding agent and fill in the brackets. Name the repositories where you want draft merge requests, or choose local changes. Paste the prompt and answer the shared questions in the same chat. To practise in an empty folder, use the <a href="#orders-prompt">complete prompt with sample orders</a>.<a class="permalink" href="#using-the-prompt" aria-label="Link to the instructions for using the prompt">¶</a></p>
+        <p id="using-the-prompt">Pick a few tickets from your project. Fill in the brackets, paste the prompt into your coding agent and answer its questions in the same chat. You can keep the work local or name the repositories where you want draft pull requests. If you have no tickets handy, <a href="#family-game">try tic tac toe in an empty folder</a>.<a class="permalink" href="#using-the-prompt" aria-label="Link to the instructions for using the prompt">¶</a></p>
         <div class="template-sheet">
           <div class="sheet-heading"><h3 id="your-project"><a href="#your-project">Your project</a></h3><button type="button" data-copy="shift-prompt" hidden>Copy prompt</button></div>
-          <pre class="prompt-text" id="shift-prompt">My tickets and their acceptance criteria are [paste them here]. You may read [paths, links or pasted notes for the code, tests, documentation and relevant conversations]. For delivery, use [name the repositories for draft merge requests, or write “local only”].
+          <pre class="prompt-text" id="shift-prompt">My tickets and their acceptance criteria are [paste them here]. You may read [paths, links or pasted notes for the code, tests, documentation and relevant conversations]. For delivery, use [name the repositories for draft pull requests, or write “local only”].
 
 Read the sources. Before editing, sketch a plan and a check for each ticket. Compare the plans and correct any disagreement the sources settle. Identify independent changes and explain what must come first.
 
@@ -104,27 +112,10 @@ Gather any missing facts or decisions that would change how you meet the accepta
 
 Once I answer, record the decisions and carry the ready tickets through implementation and testing. Start immediately if everything is already clear. Keep changes small enough to review. If a new decision is needed while I’m away, record it for my return, hold the affected work and continue with independent tickets.
 
-Open draft merge requests in the repositories I named for delivery. For local changes, give me the file paths. Show which tickets each change covers, how you checked their acceptance criteria and which checks passed, failed or couldn’t run. Report what stopped any unfinished ticket. Leave merging and release to me.</pre>
+Open draft pull requests in the repositories I named for delivery. For local changes, give me the file paths. Show which tickets each change covers, how you checked their acceptance criteria and which checks passed, failed or couldn’t run. Report what stopped any unfinished ticket. Leave merging and release to me.</pre>
         </div>
-        <details id="order-shift">
-          <summary>Try it in an empty folder with sample orders<a class="permalink" href="#sample-order-setup" aria-label="Link to the sample orders exercise">#</a></summary>
-          <p id="sample-order-setup">Open an empty folder in a coding agent that can run Python 3. This prompt contains both requests and the project notes.<a class="permalink" href="#sample-order-setup" aria-label="Link to the sample orders setup">¶</a></p>
-          <div class="template-sheet">
-            <div class="sheet-heading"><h3 id="order-search-and-imports"><a href="#order-search-and-imports">Order search and imports</a></h3><button type="button" data-copy="orders-prompt" hidden>Copy prompt</button></div>
-            <pre class="prompt-text" id="orders-prompt">Work in this empty folder. Use Python 3 to create a SQLite database in memory. Generate 100,000 orders across a year. Store order times as Unix seconds. A day starts at midnight UTC. Include orders 1 second before midnight and exactly at midnight.
-
-1. Make it faster to find all orders for a day. The current query extracts the date. You may add a date index or rewrite the query to use the existing time index. Try both. Check that all 3 versions return the same expected order IDs for 30 days, including the midnight cases.
-2. Time the same batch of 10,000 new orders with and without the extra index. Report median search and import times over 9 runs. Recommend which change to keep.
-
-Before creating files, tell me what you can measure. Choose the benchmark details yourself. Ask me only for a decision that would change which option to keep. Wait for my reply.
-
-When I say go, record my decision and run the comparison here. Give me the command to run your script, the measured times, your recommendation under my rule and any check you couldn’t run.</pre>
-          </div>
-          <p id="sample-order-decision">In the trial, the agent asked how to weigh search speed against import time and waited for an answer before creating any files. To use the same rule, answer “Go. Keep the options that return the same orders and speed up search. Of those, choose the one with the fastest import. If none qualifies, keep the current version.”<a class="permalink" href="#sample-order-decision" aria-label="Link to the sample orders decision">¶</a></p>
-          <p id="sample-order-result">The agent returned a script. Running it again produced the same recommendation to use the existing time index. You can compare your result with <a href="#review">the earlier measurements</a>.<a class="permalink" href="#sample-order-result" aria-label="Link to the sample orders result">¶</a></p>
-        </details>
         <details id="tic-tac-toe">
-          <summary>Try a smaller shift with tic tac toe<a class="permalink" href="#family-game" aria-label="Link to the tic tac toe exercise">#</a></summary>
+          <summary>Optional practice with tic tac toe<a class="permalink" href="#family-game" aria-label="Link to the tic tac toe exercise">#</a></summary>
           <p id="family-game">You can build a game with AI even if game development is outside your day job, as it was for this guide’s author. You could make your nephew the hero, use photos of your street for the setting and describe the game in the language you speak at home. To try the handoff with tic tac toe, paste this prompt in an empty folder and answer in the same chat.<a class="permalink" href="#family-game" aria-label="Link to the paragraph on building a game">¶</a></p>
           <div class="template-sheet" id="run-prompt">
             <div class="sheet-heading"><h3 id="tic-tac-toe-prompt"><a href="#tic-tac-toe-prompt">Tic tac toe</a></h3><button type="button" data-copy="prepare-prompt" hidden>Copy prompt</button></div>
