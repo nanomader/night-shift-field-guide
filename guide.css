@@ -58,6 +58,19 @@ button { cursor: pointer; }
 article { padding-top: clamp(2.1rem, 4.7vw, 4.2rem); }
 h1, h2, h3, h4 { margin: 0; font-family: var(--serif); font-weight: 400; }
 h1, h2, h3 { text-wrap: balance; }
+:is(h1, h2, h3) > a { color: inherit; text-decoration: none; }
+:is(h1, h2, h3) > a::after {
+  content: "\00a0#" / ""; color: var(--rust); font: 600 .8rem/1 var(--sans); vertical-align: middle;
+}
+:is(h1, h2, h3) > a:is(:hover, :focus-visible), .permalink:is(:hover, :focus-visible) {
+  text-decoration: underline; text-decoration-thickness: 1px;
+}
+.permalink { color: var(--rust); font: 600 .86rem/1.6rem var(--sans); text-decoration: none; user-select: none; }
+p[id] { position: relative; }
+p > .permalink { position: absolute; inset-block-start: 0; inset-inline-end: 100%; width: 1.2rem; text-align: center; }
+@media (hover: hover) {
+  p:not(:hover, :focus-within, :target) > .permalink { opacity: 0; }
+}
 h1 {
   width: min(100% - var(--gutter) * 2, 40.5rem); margin: 0 auto 1.85rem;
   font-size: clamp(3.2rem, 6.6vw, 5.3rem); line-height: .96; letter-spacing: -.025em;
@@ -81,7 +94,9 @@ p { margin: 0 0 1rem; }
 .workflow h3 { margin-block: .7rem .4rem; }
 .workflow p { font-size: 1rem; line-height: 1.48; margin: 0; }
 details { border-top: 1px solid var(--rule); }
-details summary { padding: .88rem 0; color: var(--rust); font-weight: 600; cursor: pointer; line-height: 1.4; }
+details summary { position: relative; padding: .88rem 2rem .88rem 0; color: var(--rust); font-weight: 600; cursor: pointer; line-height: 1.4; }
+summary > .permalink { position: absolute; inset-inline-end: 0; inset-block-start: .55rem; width: 2rem; line-height: 2rem; text-align: center; }
+details > summary + [id] { scroll-margin-block-start: 5rem; }
 details[open] > summary { margin-bottom: .25rem; }
 details summary::marker { color: var(--rust); }
 .resources p, .resources li, .kit-note, .coordinator-note p { font-size: 1rem; }
@@ -113,6 +128,7 @@ code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
 .timings tbody th { font-weight: 400; }
 .timings td { white-space: nowrap; }
 .sheet-heading { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-bottom: .5rem; color: var(--muted); font-size: .85rem; }
+.sheet-heading h3 { font: inherit; }
 button[data-copy], .new-round { color: var(--rust); border: 1px solid var(--rule); background: transparent; padding: .38rem .7rem; border-radius: .2rem; font-size: .86rem; }
 button[data-copy]:hover, .new-round:hover { background: var(--tint); }
 .practice-inner { padding-bottom: .7rem; }
@@ -154,6 +170,8 @@ button[data-copy]:hover, .new-round:hover { background: var(--tint); }
 }
 @media print {
   :root { background: white; color: black; }
+  .permalink { display: none; }
+  :is(h1, h2, h3) > a::after { content: none; }
   .mast, .foot, .skip, button[data-copy], .game-demo { display: none !important; }
   article { padding: 0; }
   .wide, .copy, h1 { width: 100%; max-width: none; }
