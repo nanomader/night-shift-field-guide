@@ -4,7 +4,7 @@ Play the [reference game](https://nanomader.github.io/night-shift-field-guide/ex
 
 To build your own version, open an empty folder in your coding agent and paste the [game prompt](https://nanomader.github.io/night-shift-field-guide/#prepare-prompt). Answer its questions in the same chat. The agent uses your decisions to build and test the game.
 
-Compare your game with our [decisions](contract.md), the [board and turns ticket](slices/batch01_turns/01_board.md) and the [endings ticket](slices/batch02_finish/02_result.md). Try the win and draw in the second ticket in both games.
+Compare your game with our [decisions](contract.md) and the 2 tasks for [taking turns](slices/batch01_turns/01_board.md) and [ending a round](slices/batch02_finish/02_result.md). Try the win and draw from the second task in both games.
 
 ## Optional coordinator run
 

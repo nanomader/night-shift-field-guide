@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#fcfaf4">
-  <meta name="description" content="Prepare several tickets together, find the decisions that need a person and let an AI agent build and test ready changes while you’re away. You decide what to merge.">
+  <meta name="description" content="Prepare tasks for your team or a personal project. Settle the open questions, then let an AI agent build and test while you’re away. You decide what to merge.">
   <title>Night Shift · The agent can read the ticket without you</title>
   <link rel="icon" href="data:,">
   <link rel="stylesheet" href="guide.css">
@@ -43,14 +43,15 @@
         <nav id="contents-links" aria-label="Article sections">
           <a href="#night-shift">How a shift works</a>
           <a href="#agents-title">Your role</a>
-          <a href="#first-shift">Try it on your tickets</a>
+          <a href="#first-shift">Try it on your project</a>
         </nav>
       </div>
       <div class="copy opening" id="night-shift">
-        <p>A <strong>night shift</strong> is work you prepare while you or your teammates can still answer questions. When you step away, an AI agent can keep building and testing the ready changes. It leaves draft pull requests for you to review and records what blocked any unfinished tickets.</p>
-        <p>Suppose you have 10 tickets from your team, or a list of changes you want for a personal project. Give an agent the requests, their acceptance criteria and read access to the code, tests, docs and relevant conversations. Before it edits anything, ask it to compare the requests. For each one, what does it plan to change, where did it find the rule it will follow, and what should you see if the change works?</p>
-        <p>Where the agent would have to guess, have it look for a recorded answer first. <strong>Ask for the remaining questions in a single briefing.</strong> Each question should name the tickets it affects and explain what the answer would change. Make the decisions you own and take the others to the right people. If several tickets depend on one decision, you only need to ask its owner once.</p>
-        <p>Before coding agents, you usually picked up a ticket, traced the code and tested your change before moving on to the next ticket. Today you can give independent tickets to different agents and run them at the same time. In February 2026, Stripe reported merging more than 1,300 pull requests a week written by unattended agents. People reviewed the changes.<a class="ref" href="https://stripe.dev/blog/minions-stripes-one-shot-end-to-end-coding-agents-part-2" aria-label="Stripe on its unattended coding agents" title="Stripe on its unattended coding agents">1</a></p>
+        <p>A <strong>night shift</strong> is work you prepare while you or your teammates can still answer questions. When you step away, an AI agent can build and test what’s ready. It leaves local changes or draft pull requests for you to review and records what blocked any unfinished work.</p>
+        <p>Pick a few things you want to build, fix or try. They could be tickets from your team’s backlog or notes you wrote for your own project. Give the list to your agent and ask, “What do you still need me to decide before you can get started?”</p>
+        <p>The agent needs read access to the code, tests, docs and relevant conversations. Include any acceptance criteria you already have. Before editing, have it compare the tasks and explain what it plans to do for each one, where it found the rules it will follow and how it will check the result.</p>
+        <p>Where the agent would have to guess, have it look for a recorded answer first. <strong>Ask for the remaining questions in a single briefing.</strong> Each question should name the tasks it affects and explain what the answer would change. Make the decisions you own and take the others to the right people. If several tasks depend on one decision, you only need to ask its owner once.</p>
+        <p>Before coding agents, you usually picked up a ticket, traced the code and tested your change before moving on to the next ticket. Today you can give independent tasks to different agents and run them at the same time. In February 2026, Stripe reported merging more than 1,300 pull requests a week written by unattended agents. People reviewed the changes.<a class="ref" href="https://stripe.dev/blog/minions-stripes-one-shot-end-to-end-coding-agents-part-2" aria-label="Stripe on its unattended coding agents" title="Stripe on its unattended coding agents">1</a></p>
       </div>
       <section class="chapter" id="handoff" aria-labelledby="handoff-title">
         <div class="copy">
@@ -63,11 +64,11 @@
           <ol>
             <li id="day">
               <div class="scene first"><img src="assets/index-shift.webp" width="2172" height="724" alt="Colleagues work through a checklist on a laptop."></div>
-              <div><h3>Before you leave</h3><p>Give the agent your tickets, sources and decisions. A laptop you leave awake can run the job. To close it, start a hosted background job or a server session that keeps running after you disconnect. Use an approved workspace for company work. Check that the agent can read a ticket, run a test and save the result there without help. For draft pull requests, it also needs permission to push a branch and open one.</p></div>
+              <div><h3>Before you leave</h3><p>Give the agent your task list, sources and decisions. A laptop you leave awake can run the job. To close it, start a hosted background job or a server session that keeps running after you disconnect. Use an approved workspace for company work. Check that the agent can read your list, run a test and save the result there without help. For draft pull requests, it also needs permission to push a branch and open one.</p></div>
             </li>
             <li id="schedule">
               <div class="scene middle"><img src="assets/index-shift.webp" width="2172" height="724" alt="Outside the window, the engineer is on a walk. A comparison runs on the desktop."></div>
-              <div><h3>While you’re away</h3><p>Have each agent build and test a change small enough to review. Independent changes can run in separate working copies. Start dependent work from the version that passed its checks. When the expected result is clear and a check fails, the agent can try a fix and test again. If it needs a new decision, it records the question and continues with independent tickets.</p></div>
+              <div><h3>While you’re away</h3><p>Have each agent build and test a change small enough to review. Independent changes can run in separate working copies. Start dependent work from the version that passed its checks. When the expected result is clear and a check fails, the agent can try a fix and test again. If it needs a new decision, it records the question and continues with independent tasks.</p></div>
             </li>
             <li id="return">
               <div class="scene last"><img src="assets/index-shift.webp" width="2172" height="724" alt="Back at the desk, the engineer and a colleague compare the results."></div>
@@ -99,22 +100,22 @@
         <p>Geoffrey Huntley argues that managers should make time at work for people to experiment with AI. He suggests building a simple coding agent and explaining how it works.<a class="ref" href="https://ghuntley.com/replaced/" aria-label="Geoffrey Huntley on making time to experiment at work" title="Geoffrey Huntley on making time to experiment at work">9</a> A team could use an afternoon to prepare its first shift and book time to review what comes back.</p>
       </section>
       <section class="copy chapter" id="contract" aria-labelledby="first-shift">
-        <h2 id="first-shift">Try a shift on your own tickets</h2>
-        <p>Pick a few tickets from your project. Fill in the brackets, paste the prompt into your coding agent and answer its questions in the same chat. You can keep the work local or name the repositories where you want draft pull requests. If you have no tickets handy, <a href="#family-game">try tic tac toe in an empty folder</a>.</p>
-        <p>Sending this prompt gives the agent permission to start ready tickets after it shows you the briefing. A ticket waits if its rules are unclear or it depends on an unanswered question. To review the whole batch before it edits any files, add “Wait for my reply before editing.”</p>
+        <h2 id="first-shift">Try a shift on your project</h2>
+        <p>Fill in the brackets with your tasks and the sources your agent can read. Paste the prompt into your coding agent and answer its questions in the same chat. You can keep the work local or name the repositories where you want draft pull requests. You can also <a href="#family-game">try tic tac toe in an empty folder</a>.</p>
+        <p>After the agent shows you the briefing, it can start any task whose rules and dependencies are settled. To review the whole batch before it edits any files, add “Wait for my reply before editing.”</p>
         <div class="template-sheet">
           <div class="sheet-heading"><h3>Your project</h3><button type="button" data-copy="shift-prompt" hidden>Copy prompt</button></div>
-          <pre class="prompt-text" id="shift-prompt">My tickets and their acceptance criteria are [paste them here]. You may read [paths, links or pasted notes for the code, tests, documentation and relevant conversations]. For delivery, use [name the repositories for draft pull requests, or write “local only”].
+          <pre class="prompt-text" id="shift-prompt">My task list is [paste your project notes or tickets, with any acceptance criteria or expected results]. You may read [paths, links or pasted notes for the code, tests, documentation and relevant conversations]. For delivery, use [name the repositories for draft pull requests, or write “local only”].
 
-Before editing, read the sources, compare the tickets and give me one briefing. For each ticket, show a short plan, the rule you will follow, where you found it, and the result you expect when you test it. Point out any dependencies between tickets.
+Before editing, read the sources, compare the tasks and give me one briefing. For each task, show a short plan, the rule you will follow and where you found it. Describe how you will check the result and what you expect to see. Point out any dependencies between tasks.
 
-Look for a recorded answer before asking me. Flag conflicting rules, assumptions and sources you needed but couldn’t read. In the briefing, ask only questions whose answers would change what you build or test. For each, name the affected tickets, show what you found and say what my answer would change.
+Look for a recorded answer before asking me. Flag conflicting rules, assumptions and sources you needed but couldn’t read. In the briefing, ask only questions whose answers would change what you build, test or investigate. For each, name the affected tasks, show what you found and say what my answer would change.
 
-If I ask you to wait for my reply before editing, stop after the briefing until I answer. Otherwise, start the tickets whose rules and dependencies are settled. If an open question blocks a ticket, hold it and any work that depends on it. Continue with independent tickets. Record each answer and resume the tickets it settles.
+If I ask you to wait for my reply before editing, stop after the briefing until I answer. Otherwise, start the tasks whose rules and dependencies are settled. If an open question blocks a task, hold it and any work that depends on it. Continue with independent work. Record each answer and resume the tasks it settles.
 
-For an unattended run, first check from the session doing the work that you can read a ticket, run a project test and save the result without my input. If I named repositories for delivery, check that you have permission to push a branch and open a draft pull request there. Build and test the ready changes. If a check fails against an agreed rule, try a fix and test again.
+For an unattended run, first check from the session doing the work that you can read the task list, run a project test and save the result without my input. If I named repositories for delivery, check that you have permission to push a branch and open a draft pull request there. Build and test the ready changes. If a check fails against an agreed rule, try a fix and test again.
 
-Keep changes small enough to review. Open draft pull requests in the repositories I named, or list the changed files for local work. Link each change to its tickets. For each acceptance check, report the expected and actual result. Include failures and checks you couldn’t run. For dependent changes, give the review order and say whether you tested them together. Report what is unfinished and why. Leave merging and release to me.</pre>
+Keep changes small enough to review. Open draft pull requests in the repositories I named, or list the changed files for local work. Say which tasks each change covers and link any tickets I provided. For an investigation, report what you found and how you checked it. For each acceptance check, report the expected and actual result. Include failures and checks you couldn’t run. For dependent changes, give the review order and say whether you tested them together. Report what is unfinished and why. Leave merging and release to me.</pre>
         </div>
         <details id="tic-tac-toe">
           <summary id="family-game">Optional practice with tic tac toe</summary>
@@ -123,12 +124,12 @@ Keep changes small enough to review. Open draft pull requests in the repositorie
             <div class="sheet-heading"><h3>Tic tac toe</h3><button type="button" data-copy="prepare-prompt" hidden>Copy prompt</button></div>
             <pre class="prompt-text" id="prepare-prompt">Build tic tac toe in this folder with plain HTML, CSS and JavaScript. It should open offline from index.html and also run on localhost.
 
-Ticket 1. Make a 3 by 3 board that works with a mouse or keyboard. X and O take turns choosing empty squares. Choosing an occupied square keeps the same player’s turn.
-Ticket 2. A player wins with 3 matching marks in a row, column or diagonal. A full board with no winner is a draw. Stop play when a round ends and add a New round button.
+Task 1. Make a 3 by 3 board that works with a mouse or keyboard. X and O take turns choosing empty squares. Choosing an occupied square keeps the same player’s turn.
+Task 2. A player wins with 3 matching marks in a row, column or diagonal. A full board with no winner is a draw. Stop play when a round ends and add a New round button.
 
-Before editing, inspect this folder and your browser tools. In one message, tell me which ticket can start first and ask me about the players and how rounds should start or reset. Choose simple controls and test tools yourself. Wait for my answer.
+Before editing, inspect this folder and your browser tools. In one message, tell me which task can start first and ask me about the players and how rounds should start or reset. Choose simple controls and test tools yourself. Wait for my answer.
 
-After I answer, record our decisions in contract.md and build both tickets here. Check turns before adding round endings. Test a win, a draw and New round. Give me the localhost command and address. For each check, say what you expected, what happened and anything I still need to try.</pre>
+After I answer, record our decisions in contract.md and build both tasks here. Check turns before adding round endings. Test a win, a draw and New round. Give me the localhost command and address. For each check, say what you expected, what happened and anything I still need to try.</pre>
           </div>
           <p>Who plays O? A computer opponent would change the scope. For a game like the board below, answer “2 people share a device. X starts every round. New round can clear the board at any time. Refreshing the page starts a fresh game.”</p>
           <div class="practice-check-body" id="game-check">

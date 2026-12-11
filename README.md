@@ -1,12 +1,12 @@
 # Night Shift
 
-What can an engineer add when an agent can read the ticket? This free field guide shows how to prepare several requests together, even across different projects. It explains how to find the decisions that need a person, leave ready work running and check what comes back.
+What can an engineer add when an agent can read the ticket? This free field guide shows how to prepare several tasks together, even across different projects. Start with your team’s backlog or your own project notes, settle the decisions that need a person and leave ready work running. When you return, review what the agent did and how it checked the result.
 
 [Read the guide](https://nanomader.github.io/night-shift-field-guide/) · [Play tic tac toe](https://nanomader.github.io/night-shift-field-guide/examples/tic-tac-toe/)
 
 ## Try a shift
 
-Open a project you know and use the [first shift prompt](https://nanomader.github.io/night-shift-field-guide/#first-shift) with tickets of your own. Choose local changes or name the repositories where the agent may open draft pull requests. It compares the tickets and shows you one briefing. It can then build and test ready changes while tickets that need a decision wait. To review the whole batch first, add “Wait for my reply before editing.” To try the workflow in an empty folder, use the [optional tic tac toe exercise](https://nanomader.github.io/night-shift-field-guide/#family-game).
+Open a project you know and use the [first shift prompt](https://nanomader.github.io/night-shift-field-guide/#first-shift) with a few things you want to build, fix or try. Choose local changes or name the repositories where the agent may open draft pull requests. It compares the tasks and shows you one briefing. It can then build and test ready changes while tasks that need a decision wait. To review the whole batch first, add “Wait for my reply before editing.” To try the workflow in an empty folder, use the [optional tic tac toe exercise](https://nanomader.github.io/night-shift-field-guide/#family-game).
 
 The [separate SQLite exercise](https://nanomader.github.io/night-shift-field-guide/examples/order-search.html) follows 2 requests about faster order searches and the cost of a new index during imports. It includes a complete practice prompt, the measured results and a check for orders placed at midnight. Open `examples/order-search.html` in a browser to read it offline. To repeat the measurement from the repository root, run `python3 examples/order-search.py`. It generates its own data and uses SQLite in memory. Timings depend on the machine.
 
