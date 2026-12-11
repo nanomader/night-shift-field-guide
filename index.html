@@ -19,21 +19,21 @@
   </header>
   <!-- Keep published links to the separate exercise working without JavaScript. -->
   <div class="copy moved-exercise">
-    <a id="sqlite-trial" href="examples/order-search.html#sqlite-trial">SQLite trial results</a>
-    <a id="order-search" href="examples/order-search.html#order-search">Order searches in SQLite</a>
-    <a id="order-search-requests" href="examples/order-search.html#order-search-requests">The order search requests</a>
-    <a id="comparison-rule" href="examples/order-search.html#comparison-rule">The rule for comparing queries</a>
+    <a id="sqlite-trial" href="examples/order-search.html#review">SQLite trial results</a>
+    <a id="order-search" href="examples/order-search.html">Order searches in SQLite</a>
+    <a id="order-search-requests" href="examples/order-search.html">The order search requests</a>
+    <a id="comparison-rule" href="examples/order-search.html">The rule for comparing queries</a>
     <a id="review" href="examples/order-search.html#review">The results of the order search experiment</a>
-    <a id="experiment-results" href="examples/order-search.html#experiment-results">What the experiment found</a>
-    <a id="matching-orders" href="examples/order-search.html#matching-orders">Checking which orders matched</a>
-    <a id="date-range" href="examples/order-search.html#date-range">The date range for the search</a>
-    <a id="reviewing-the-query" href="examples/order-search.html#reviewing-the-query">Reviewing the query changes</a>
+    <a id="experiment-results" href="examples/order-search.html#review">What the experiment found</a>
+    <a id="matching-orders" href="examples/order-search.html#review">Checking which orders matched</a>
+    <a id="date-range" href="examples/order-search.html#review">The date range for the search</a>
+    <a id="reviewing-the-query" href="examples/order-search.html#review">Reviewing the query changes</a>
     <a id="order-shift" href="examples/order-search.html#order-shift">Trying the order search experiment</a>
-    <a id="sample-order-setup" href="examples/order-search.html#sample-order-setup">Setting up the order search exercise</a>
-    <a id="order-search-and-imports" href="examples/order-search.html#order-search-and-imports">The order search and import exercise</a>
-    <a id="orders-prompt" href="examples/order-search.html#orders-prompt">The order search prompt</a>
-    <a id="sample-order-decision" href="examples/order-search.html#sample-order-decision">The decision for the order search</a>
-    <a id="sample-order-result" href="examples/order-search.html#sample-order-result">The result of the order search exercise</a>
+    <a id="sample-order-setup" href="examples/order-search.html#order-shift">Setting up the order search exercise</a>
+    <a id="order-search-and-imports" href="examples/order-search.html#order-shift">The order search and import exercise</a>
+    <a id="orders-prompt" href="examples/order-search.html#order-shift">The order search prompt</a>
+    <a id="sample-order-decision" href="examples/order-search.html#order-shift">The decision for the order search</a>
+    <a id="sample-order-result" href="examples/order-search.html#order-shift">The result of the order search exercise</a>
   </div>
   <main id="guide">
     <article aria-labelledby="title">
@@ -46,62 +46,62 @@
           <a href="#first-shift">Try it on your tickets</a>
         </nav>
       </div>
-      <div class="copy opening" id="idea">
-        <p id="night-shift">A <strong>night shift</strong> is work you prepare while you or your teammates can still answer questions. When you step away, an AI agent can keep building and testing the ready changes. It leaves draft pull requests for you to review and records what blocked any unfinished tickets.<a class="permalink" href="#night-shift" aria-label="Link to the night shift definition">¶</a></p>
-        <p id="day-shift">Suppose you have 10 tickets from your team, or a list of changes you want for a personal project. Give an agent the requests, their acceptance criteria and read access to the code, tests, docs and relevant conversations. Before it edits anything, ask it to compare the requests. For each one, what does it plan to change, where did it find the rule it will follow, and what should you see if the change works?<a class="permalink" href="#day-shift" aria-label="Link to preparing several tickets">¶</a></p>
-        <p id="open-questions">Where the agent would have to guess, have it look for a recorded answer first. <strong>Ask for the remaining questions in a single briefing.</strong> Each question should name the tickets it affects and explain what the answer would change. Make the decisions you own and take the others to the right people. If several tickets depend on one decision, you only need to ask its owner once.<a class="permalink" href="#open-questions" aria-label="Link to the paragraph on open questions">¶</a></p>
-        <p id="parallel-tickets">Before coding agents, you usually picked up a ticket, traced the code and tested your change before moving on to the next ticket. Today you can give independent tickets to different agents and run them at the same time. In February 2026, Stripe reported merging more than 1,300 pull requests a week written by unattended agents. People reviewed the changes.<a class="ref" href="https://stripe.dev/blog/minions-stripes-one-shot-end-to-end-coding-agents-part-2" aria-label="Stripe on its unattended coding agents" title="Stripe on its unattended coding agents">1</a><a class="permalink" href="#parallel-tickets" aria-label="Link to the paragraph on working on several tickets">¶</a></p>
+      <div class="copy opening" id="night-shift">
+        <p>A <strong>night shift</strong> is work you prepare while you or your teammates can still answer questions. When you step away, an AI agent can keep building and testing the ready changes. It leaves draft pull requests for you to review and records what blocked any unfinished tickets.</p>
+        <p>Suppose you have 10 tickets from your team, or a list of changes you want for a personal project. Give an agent the requests, their acceptance criteria and read access to the code, tests, docs and relevant conversations. Before it edits anything, ask it to compare the requests. For each one, what does it plan to change, where did it find the rule it will follow, and what should you see if the change works?</p>
+        <p>Where the agent would have to guess, have it look for a recorded answer first. <strong>Ask for the remaining questions in a single briefing.</strong> Each question should name the tickets it affects and explain what the answer would change. Make the decisions you own and take the others to the right people. If several tickets depend on one decision, you only need to ask its owner once.</p>
+        <p>Before coding agents, you usually picked up a ticket, traced the code and tested your change before moving on to the next ticket. Today you can give independent tickets to different agents and run them at the same time. In February 2026, Stripe reported merging more than 1,300 pull requests a week written by unattended agents. People reviewed the changes.<a class="ref" href="https://stripe.dev/blog/minions-stripes-one-shot-end-to-end-coding-agents-part-2" aria-label="Stripe on its unattended coding agents" title="Stripe on its unattended coding agents">1</a></p>
       </div>
       <section class="chapter" id="handoff" aria-labelledby="handoff-title">
         <div class="copy">
-          <h2 id="handoff-title"><a href="#handoff-title">What if the ticket and the docs disagree?</a></h2>
-          <p id="cancellation-tickets">Suppose you’re adding cancellation and printing to a booking calendar. The cancellation ticket says to hide cancelled appointments. The calendar docs say to keep them visible. The second ticket asks for a printed copy of what the customer sees on screen.<a class="permalink" href="#cancellation-tickets" aria-label="Link to the appointment tickets">¶</a></p>
-          <p id="conflicting-rules">The agent checks the team notes and finds nothing that settles the conflict. It asks, “After a customer cancels, what should appear on the calendar and the printout?” The product owner answers, “Keep the appointment in both places and mark it ‘Cancelled’.” Record that answer once and link both tickets to it.<a class="permalink" href="#conflicting-rules" aria-label="Link to the conflicting cancellation rules">¶</a></p>
-          <p id="written-decisions">Remote teams that write decisions down have a head start. Keep standing rules, such as which test suite to run, in a project file like <code>AGENTS.md</code>. The notes that let a colleague in another time zone pick up the work can also give an agent the answers at midnight.<a class="permalink" href="#written-decisions" aria-label="Link to the paragraph on written decisions">¶</a></p>
+          <h2 id="handoff-title">What if the ticket and the docs disagree?</h2>
+          <p>Suppose you’re adding cancellation and printing to a booking calendar. The cancellation ticket says to hide cancelled appointments. The calendar docs say to keep them visible. The second ticket asks for a printed copy of what the customer sees on screen.</p>
+          <p>The agent checks the team notes and finds nothing that settles the conflict. It asks, “After a customer cancels, what should appear on the calendar and the printout?” The product owner answers, “Keep the appointment in both places and mark it ‘Cancelled’.” Record that answer once and link both tickets to it.</p>
+          <p>Remote teams that write decisions down have a head start. Keep standing rules, such as which test suite to run, in a project file like <code>AGENTS.md</code>. The notes that let a colleague in another time zone pick up the work can also give an agent the answers at midnight.</p>
         </div>
         <figure class="wide workflow" aria-label="Preparing a shift, leaving it running and reviewing the results">
           <ol>
             <li id="day">
               <div class="scene first"><img src="assets/index-shift.webp" width="2172" height="724" alt="Colleagues work through a checklist on a laptop."></div>
-              <div><h3 id="before-you-leave"><a href="#before-you-leave">Before you leave</a></h3><p>Give the agent your tickets, sources and decisions. A laptop you leave awake can run the job. To close it, start a hosted background job or a server session that keeps running after you disconnect. Use an approved workspace for company work. Check that the agent can read a ticket, run a test and save the result there without help. For draft pull requests, it also needs permission to push a branch and open one.</p></div>
+              <div><h3>Before you leave</h3><p>Give the agent your tickets, sources and decisions. A laptop you leave awake can run the job. To close it, start a hosted background job or a server session that keeps running after you disconnect. Use an approved workspace for company work. Check that the agent can read a ticket, run a test and save the result there without help. For draft pull requests, it also needs permission to push a branch and open one.</p></div>
             </li>
             <li id="schedule">
               <div class="scene middle"><img src="assets/index-shift.webp" width="2172" height="724" alt="Outside the window, the engineer is on a walk. A comparison runs on the desktop."></div>
-              <div><h3 id="while-you-are-away"><a href="#while-you-are-away">While you’re away</a></h3><p>Have each agent build and test a change small enough to review. Independent changes can run in separate working copies. Start dependent work from the version that passed its checks. When the expected result is clear and a check fails, the agent can try a fix and test again. If it needs a new decision, it records the question and continues with independent tickets.</p></div>
+              <div><h3>While you’re away</h3><p>Have each agent build and test a change small enough to review. Independent changes can run in separate working copies. Start dependent work from the version that passed its checks. When the expected result is clear and a check fails, the agent can try a fix and test again. If it needs a new decision, it records the question and continues with independent tickets.</p></div>
             </li>
             <li id="return">
               <div class="scene last"><img src="assets/index-shift.webp" width="2172" height="724" alt="Back at the desk, the engineer and a colleague compare the results."></div>
-              <div><h3 id="when-you-return"><a href="#when-you-return">When you return</a></h3><p>A report for the calendar might say, “We expected ‘Cancelled’ on screen and in print. It appeared on screen. The appointment is still missing from the printout after my first fix, so the print ticket is open.” Review the draft pull requests and the checks behind those results, then <strong>decide what to merge</strong>.</p></div>
+              <div><h3>When you return</h3><p>A report for the calendar might say, “We expected ‘Cancelled’ on screen and in print. It appeared on screen. The appointment is still missing from the printout after my first fix, so the print ticket is open.” Review the draft pull requests and the checks behind those results, then <strong>decide what to merge</strong>.</p></div>
             </li>
           </ol>
         </figure>
       </section>
       <section class="copy chapter" id="agents" aria-labelledby="agents-title">
-        <h2 id="agents-title"><a href="#agents-title">How is your job changing?</a></h2>
-        <p id="15-minute-ticket">Suppose you give an agent a ticket and it opens a pull request 15 minutes later. With the same project access, the product owner or tech lead who wrote the ticket could send it directly to the agent. Now look at the rest of the sprint. Which tickets could keep moving after you step away, and which still need a decision?<a class="permalink" href="#15-minute-ticket" aria-label="Link to the 15 minute ticket">¶</a></p>
-        <p id="evenings-and-weekends">Before the weekend, you might need a teammate’s decision. At home, the choice might be yours. If you’re making a game for your nephew, does he play against the computer or someone beside him? Settle that before a walk and the agent can build the version you meant while you’re out.<a class="permalink" href="#evenings-and-weekends" aria-label="Link to preparing work before you step away">¶</a></p>
-        <h3 id="unblock-the-work"><a href="#unblock-the-work">Your job before you leave is to unblock the work</a></h3>
-        <p id="decisions-before-you-leave">An agent could write a passing test for hiding a cancelled appointment. It could just as easily write one for keeping it visible. By agreeing with the product owner on what customers should see, you gave both tickets a test that can catch the wrong result.<a class="permalink" href="#decisions-before-you-leave" aria-label="Link to settling decisions before you leave">¶</a></p>
-        <p id="monday-review">Choose a batch you’ll have time to review when you return. Judge the run by the changes you accepted, the time you spent reviewing them and what you had to fix later.<a class="permalink" href="#monday-review" aria-label="Link to judging the results of a run">¶</a></p>
-        <h3 id="saved-time"><a href="#saved-time">Who gets the time you save?</a></h3>
-        <p id="dark-leisure">In May 2025, Fabian Stelzer imagined finishing a day’s work early with AI. He called the time you quietly keep <strong>Dark Leisure</strong>.<a class="ref" href="https://x.com/fabianstelzer/status/1926000937702764635" aria-label="Fabian Stelzer on Dark Leisure, May 2025" title="Fabian Stelzer on Dark Leisure, May 2025">2</a> In a later discussion, one commenter described how they split the gains. Their employer or client gets what they call the “2x” gain. Their hobby projects get the “10x.”<a class="ref" href="https://x.com/schlaustronics/status/2130761830364549397" aria-label="schlaustronics on using AI at work and at home" title="schlaustronics on using AI at work and at home">3</a><a class="permalink" href="#dark-leisure" aria-label="Link to the Dark Leisure paragraph">¶</a></p>
-        <p id="sharing-the-gain">Your team sees the ticket you finished in 15 minutes. At home, you might set 3 experiments running and check the results after breakfast. What would make you want to show a colleague how you did it? Think about the last time someone saved your team an afternoon. Did they get a say in how to use it? For a historical comparison, see <a href="#output-and-pay">Robert Allen’s figures on output and pay</a>.<a class="permalink" href="#sharing-the-gain" aria-label="Link to the paragraph on sharing time savings">¶</a></p>
+        <h2 id="agents-title">How is your job changing?</h2>
+        <p>Suppose you give an agent a ticket and it opens a pull request 15 minutes later. With the same project access, the product owner or tech lead who wrote the ticket could send it directly to the agent. Now look at the rest of the sprint. Which tickets could keep moving after you step away, and which still need a decision?</p>
+        <p>Before the weekend, you might need a teammate’s decision. At home, the choice might be yours. If you’re making a game for your nephew, does he play against the computer or someone beside him? Settle that before a walk and the agent can build the version you meant while you’re out.</p>
+        <h3>Your job before you leave is to unblock the work</h3>
+        <p>An agent could write a passing test for hiding a cancelled appointment. It could just as easily write one for keeping it visible. By agreeing with the product owner on what customers should see, you gave both tickets a test that can catch the wrong result.</p>
+        <p>Choose a batch you’ll have time to review when you return. Judge the run by the changes you accepted, the time you spent reviewing them and what you had to fix later.</p>
+        <h3>Who gets the time you save?</h3>
+        <p>In May 2025, Fabian Stelzer imagined finishing a day’s work early with AI. He called the time you quietly keep <strong>Dark Leisure</strong>.<a class="ref" href="https://x.com/fabianstelzer/status/1926000937702764635" aria-label="Fabian Stelzer on Dark Leisure, May 2025" title="Fabian Stelzer on Dark Leisure, May 2025">2</a> In a later discussion, one commenter described how they split the gains. Their employer or client gets what they call the “2x” gain. Their hobby projects get the “10x.”<a class="ref" href="https://x.com/schlaustronics/status/2130761830364549397" aria-label="schlaustronics on using AI at work and at home" title="schlaustronics on using AI at work and at home">3</a></p>
+        <p>Your team sees the ticket you finished in 15 minutes. At home, you might set 3 experiments running and check the results after breakfast. What would make you want to show a colleague how you did it? Think about the last time someone saved your team an afternoon. Did they get a say in how to use it? For a historical comparison, see <a href="https://gabriel-zucman.eu/files/teaching/Allen09.pdf#page=2">Robert Allen’s figures on output and pay</a>.</p>
       </section>
-      <section class="copy chapter" aria-labelledby="capability-and-adoption">
-        <h2 id="capability-and-adoption"><a href="#capability-and-adoption">What can agents do, and who uses them?</a></h2>
-        <p id="ai-2027">Tools can change faster than a job description. In April 2025, the <strong>AI 2027</strong> forecast pictured engineers giving tasks to coding agents over chat.<a class="ref" href="https://ai-2027.com/" aria-label="AI 2027, the original April 2025 scenario" title="AI 2027, the original April 2025 scenario">4</a> In May, GitHub opened a public preview in which an agent could take an issue, edit code, run tests and propose a change for review.<a class="ref" href="https://github.blog/changelog/2025-05-19-github-copilot-coding-agent-in-public-preview/" aria-label="GitHub’s public preview, May 19, 2025" title="GitHub’s public preview, May 19, 2025">5</a><a class="permalink" href="#ai-2027" aria-label="Link to the AI 2027 paragraph">¶</a></p>
-        <p id="adoption-at-work">In Stack Overflow’s 2026 survey, about 3 in 10 respondents to the workplace question said their organization mostly left AI use up to each person.<a class="ref" href="https://survey.stackoverflow.co/2026/ai/data/ai-use" aria-label="Stack Overflow’s 2026 survey on AI at work" title="Stack Overflow’s 2026 survey on AI at work">6</a> On the same team, one engineer might use an agent to write a function while a colleague leaves it working through several tickets over lunch.<a class="permalink" href="#adoption-at-work" aria-label="Link to the workplace adoption survey">¶</a></p>
-        <p id="task-length">METR studied leading models released from 2019 to 2025. On its software tests, the length of tasks the models could finish half the time roughly doubled every 7 months. METR measured length by the time a human expert needed.<a class="ref" href="https://arxiv.org/abs/2503.14499" aria-label="METR’s study of software tasks" title="METR’s study of software tasks">7</a><a class="permalink" href="#task-length" aria-label="Link to the paragraph on task length">¶</a></p>
+      <section class="copy chapter" aria-label="Agent capabilities and adoption">
+        <h2>What can agents do, and who uses them?</h2>
+        <p>Tools can change faster than a job description. In April 2025, the <strong>AI 2027</strong> forecast pictured engineers giving tasks to coding agents over chat.<a class="ref" href="https://ai-2027.com/" aria-label="AI 2027, the original April 2025 scenario" title="AI 2027, the original April 2025 scenario">4</a> In May, GitHub opened a public preview in which an agent could take an issue, edit code, run tests and propose a change for review.<a class="ref" href="https://github.blog/changelog/2025-05-19-github-copilot-coding-agent-in-public-preview/" aria-label="GitHub’s public preview, May 19, 2025" title="GitHub’s public preview, May 19, 2025">5</a></p>
+        <p>In Stack Overflow’s 2026 survey, about 3 in 10 respondents to the workplace question said their organization mostly left AI use up to each person.<a class="ref" href="https://survey.stackoverflow.co/2026/ai/data/ai-use" aria-label="Stack Overflow’s 2026 survey on AI at work" title="Stack Overflow’s 2026 survey on AI at work">6</a> On the same team, one engineer might use an agent to write a function while a colleague leaves it working through several tickets over lunch.</p>
+        <p>METR studied leading models released from 2019 to 2025. On its software tests, the length of tasks the models could finish half the time roughly doubled every 7 months. METR measured length by the time a human expert needed.<a class="ref" href="https://arxiv.org/abs/2503.14499" aria-label="METR’s study of software tasks" title="METR’s study of software tasks">7</a></p>
       </section>
       <section class="copy chapter" id="people" aria-labelledby="people-title">
-        <h2 id="people-title"><a href="#people-title">Who knows when the agent is wrong?</a></h2>
-        <p id="postgresql-experience">A specialist who had spent 10 years tuning PostgreSQL described a junior colleague fixing a slow query with Claude. Claude read the query plan, suggested changing the query and indexing only some rows, and the specialist said it worked.<a class="ref" href="https://www.reddit.com/r/ClaudeCode/comments/1xv6v7h/10_years_of_postgres_expertise_and_the_agent/" aria-label="The PostgreSQL specialist’s account" title="The PostgreSQL specialist’s account">8</a> A new index can also slow down saving new rows. Knowing to check both is part of what an experienced engineer brings to the review.<a class="permalink" href="#postgresql-experience" aria-label="Link to the PostgreSQL specialist’s account">¶</a></p>
-        <p id="time-to-experiment">Geoffrey Huntley argues that managers should make time at work for people to experiment with AI. He suggests building a simple coding agent and explaining how it works.<a class="ref" href="https://ghuntley.com/replaced/" aria-label="Geoffrey Huntley on making time to experiment at work" title="Geoffrey Huntley on making time to experiment at work">9</a> A team could use an afternoon to prepare its first shift and book time to review what comes back.<a class="permalink" href="#time-to-experiment" aria-label="Link to the paragraph on time to experiment">¶</a></p>
+        <h2 id="people-title">Who knows when the agent is wrong?</h2>
+        <p>A specialist who had spent 10 years tuning PostgreSQL described a junior colleague fixing a slow query with Claude. Claude read the query plan, suggested changing the query and indexing only some rows, and the specialist said it worked.<a class="ref" href="https://www.reddit.com/r/ClaudeCode/comments/1xv6v7h/10_years_of_postgres_expertise_and_the_agent/" aria-label="The PostgreSQL specialist’s account" title="The PostgreSQL specialist’s account">8</a> A new index can also slow down saving new rows. Knowing to check both is part of what an experienced engineer brings to the review.</p>
+        <p>Geoffrey Huntley argues that managers should make time at work for people to experiment with AI. He suggests building a simple coding agent and explaining how it works.<a class="ref" href="https://ghuntley.com/replaced/" aria-label="Geoffrey Huntley on making time to experiment at work" title="Geoffrey Huntley on making time to experiment at work">9</a> A team could use an afternoon to prepare its first shift and book time to review what comes back.</p>
       </section>
       <section class="copy chapter" id="contract" aria-labelledby="first-shift">
-        <h2 id="first-shift"><a href="#first-shift">Try a shift on your own tickets</a></h2>
-        <p id="using-the-prompt">Pick a few tickets from your project. Fill in the brackets, paste the prompt into your coding agent and answer its questions in the same chat. You can keep the work local or name the repositories where you want draft pull requests. If you have no tickets handy, <a href="#family-game">try tic tac toe in an empty folder</a>.<a class="permalink" href="#using-the-prompt" aria-label="Link to the instructions for using the prompt">¶</a></p>
-        <p id="when-work-starts">Sending this prompt gives the agent permission to start ready tickets after it shows you the briefing. A ticket waits if its rules are unclear or it depends on an unanswered question. To review the whole batch before it edits any files, add “Wait for my reply before editing.”<a class="permalink" href="#when-work-starts" aria-label="Link to when the agent can start work">¶</a></p>
+        <h2 id="first-shift">Try a shift on your own tickets</h2>
+        <p>Pick a few tickets from your project. Fill in the brackets, paste the prompt into your coding agent and answer its questions in the same chat. You can keep the work local or name the repositories where you want draft pull requests. If you have no tickets handy, <a href="#family-game">try tic tac toe in an empty folder</a>.</p>
+        <p>Sending this prompt gives the agent permission to start ready tickets after it shows you the briefing. A ticket waits if its rules are unclear or it depends on an unanswered question. To review the whole batch before it edits any files, add “Wait for my reply before editing.”</p>
         <div class="template-sheet">
           <div class="sheet-heading"><h3>Your project</h3><button type="button" data-copy="shift-prompt" hidden>Copy prompt</button></div>
           <pre class="prompt-text" id="shift-prompt">My tickets and their acceptance criteria are [paste them here]. You may read [paths, links or pasted notes for the code, tests, documentation and relevant conversations]. For delivery, use [name the repositories for draft pull requests, or write “local only”].
@@ -117,10 +117,10 @@ For an unattended run, first check from the session doing the work that you can 
 Keep changes small enough to review. Open draft pull requests in the repositories I named, or list the changed files for local work. Link each change to its tickets. For each acceptance check, report the expected and actual result. Include failures and checks you couldn’t run. For dependent changes, give the review order and say whether you tested them together. Report what is unfinished and why. Leave merging and release to me.</pre>
         </div>
         <details id="tic-tac-toe">
-          <summary>Optional practice with tic tac toe<a class="permalink" href="#family-game" aria-label="Link to the tic tac toe exercise">Link</a></summary>
-          <p id="family-game">You can build a game with AI even if game development is outside your day job, as it was for this guide’s author. You could make your nephew the hero, use photos of your street for the setting and describe the game in the language you speak at home. To try the handoff with tic tac toe, paste this prompt in an empty folder and answer in the same chat.<a class="permalink" href="#family-game" aria-label="Link to the paragraph on building a game">¶</a></p>
+          <summary id="family-game">Optional practice with tic tac toe</summary>
+          <p>You can build a game with AI even if game development is outside your day job, as it was for this guide’s author. You could make your nephew the hero, use photos of your street for the setting and describe the game in the language you speak at home. To try the handoff with tic tac toe, paste this prompt in an empty folder and answer in the same chat.</p>
           <div class="template-sheet" id="run-prompt">
-            <div class="sheet-heading"><h3 id="tic-tac-toe-prompt"><a href="#tic-tac-toe-prompt">Tic tac toe</a></h3><button type="button" data-copy="prepare-prompt" hidden>Copy prompt</button></div>
+            <div class="sheet-heading"><h3>Tic tac toe</h3><button type="button" data-copy="prepare-prompt" hidden>Copy prompt</button></div>
             <pre class="prompt-text" id="prepare-prompt">Build tic tac toe in this folder with plain HTML, CSS and JavaScript. It should open offline from index.html and also run on localhost.
 
 Ticket 1. Make a 3 by 3 board that works with a mouse or keyboard. X and O take turns choosing empty squares. Choosing an occupied square keeps the same player’s turn.
@@ -130,10 +130,10 @@ Before editing, inspect this folder and your browser tools. In one message, tell
 
 After I answer, record our decisions in contract.md and build both tickets here. Check turns before adding round endings. Test a win, a draw and New round. Give me the localhost command and address. For each check, say what you expected, what happened and anything I still need to try.</pre>
           </div>
-          <p id="owner-answer">Who plays O? A computer opponent would change the scope. For a game like the board below, answer “2 people share a device. X starts every round. New round can clear the board at any time. Refreshing the page starts a fresh game.”<a class="permalink" href="#owner-answer" aria-label="Link to the game owner’s answer">¶</a></p>
+          <p>Who plays O? A computer opponent would change the scope. For a game like the board below, answer “2 people share a device. X starts every round. New round can clear the board at any time. Refreshing the page starts a fresh game.”</p>
           <div class="practice-check-body" id="game-check">
             <div>
-              <p id="board-controls">This board is for 2 players. Click a square or use Tab and Enter to play.<a class="permalink" href="#board-controls" aria-label="Link to the reference board instructions">¶</a></p>
+              <p>This board is for 2 players. Click a square or use Tab and Enter to play.</p>
               <a href="examples/tic-tac-toe/index.html">Open the game on its own</a>
               <noscript><p>Turn on JavaScript to play the reference game.</p></noscript>
             </div>
@@ -148,8 +148,8 @@ After I answer, record our decisions in contract.md and build both tickets here.
 
       <aside class="copy resources" aria-label="Article sources">
         <details id="sources">
-          <summary>Sources<a class="permalink" href="#source-list" aria-label="Link to the sources">Link</a></summary>
-          <ol id="source-list">
+          <summary>Sources</summary>
+          <ol>
             <li><a href="https://stripe.dev/blog/minions-stripes-one-shot-end-to-end-coding-agents-part-2">Stripe on its unattended coding agents, February 2026</a></li>
             <li><a href="https://x.com/fabianstelzer/status/1926000937702764635">Fabian Stelzer on Dark Leisure, May 2025</a></li>
             <li><a href="https://x.com/schlaustronics/status/2130761830364549397">schlaustronics on using AI at work and at home, December 2026</a></li>
@@ -160,7 +160,7 @@ After I answer, record our decisions in contract.md and build both tickets here.
             <li><a href="https://www.reddit.com/r/ClaudeCode/comments/1xv6v7h/10_years_of_postgres_expertise_and_the_agent/">The PostgreSQL specialist’s account</a></li>
             <li><a href="https://ghuntley.com/replaced/">Geoffrey Huntley on making time to experiment at work</a></li>
           </ol>
-          <p id="output-and-pay">Robert Allen compared output and pay in Britain from 1780 to 1840. In the estimates he used, output per worker rose 46% and wages adjusted for prices rose 12%. <a href="https://gabriel-zucman.eu/files/teaching/Allen09.pdf#page=2">Read Allen’s paper on output and wages (PDF).</a><a class="permalink" href="#output-and-pay" aria-label="Link to the historical comparison of output and pay">¶</a></p>
+          <p>Robert Allen compared output and pay in Britain from 1780 to 1840. In the estimates he used, output per worker rose 46% and wages adjusted for prices rose 12%. <a href="https://gabriel-zucman.eu/files/teaching/Allen09.pdf#page=2">Read Allen’s paper on output and wages (PDF).</a></p>
         </details>
         <span class="sr-only" id="copy-status" role="status" aria-live="polite"></span>
       </aside>

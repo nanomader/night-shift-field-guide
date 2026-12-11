@@ -18,15 +18,15 @@
   </header>
   <main id="exercise">
     <article aria-labelledby="order-search">
-      <h1 id="order-search"><a href="#order-search">Order searches in SQLite</a></h1>
+      <h1 id="order-search">Order searches in SQLite</h1>
       <div class="copy opening">
-        <p id="order-search-requests">Suppose you get 2 requests about an orders database. Support wants faster searches for orders placed on a given day. The team that imports orders wants to know what a new date index would cost. A day starts at midnight UTC, and the database already has an index on the exact order time.<a class="permalink" href="#order-search-requests" aria-label="Link to the order search requests">¶</a></p>
-        <p id="comparison-rule">Decide how you’ll choose before you run the experiment. Here, both changes have to return the same orders. If both speed up search, choose the one with the faster import.<a class="permalink" href="#comparison-rule" aria-label="Link to the rule for choosing a query">¶</a></p>
+        <p>Suppose you get 2 requests about an orders database. Support wants faster searches for orders placed on a given day. The team that imports orders wants to know what a new date index would cost. A day starts at midnight UTC, and the database already has an index on the exact order time.</p>
+        <p>Decide how you’ll choose before you run the experiment. Here, both changes have to return the same orders. If both speed up search, choose the one with the faster import.</p>
       </div>
       <section class="copy chapter" id="review" aria-labelledby="experiment-results">
-        <h2 id="experiment-results"><a href="#experiment-results">What the experiment found</a></h2>
-        <p id="sqlite-trial">In a SQLite trial with 100,000 sample orders, 2 changes each cut the time for 30 searches from 150 ms to under 2 ms. Adding a date index also slowed an import from 5.8 ms to 10.3 ms. Rewriting the query to use the existing index kept the import at 5.8 ms.<a class="permalink" href="#sqlite-trial" aria-label="Link to the SQLite trial results">¶</a></p>
-        <p id="matching-orders">In the SQLite trial, all 3 versions returned the same order IDs for 30 different days.<a class="permalink" href="#matching-orders" aria-label="Link to the check for matching orders">¶</a></p>
+        <h2 id="experiment-results">What the experiment found</h2>
+        <p>In a SQLite trial with 100,000 sample orders, 2 changes each cut the time for 30 searches from 150 ms to under 2 ms. Adding a date index also slowed an import from 5.8 ms to 10.3 ms. Rewriting the query to use the existing index kept the import at 5.8 ms.</p>
+        <p>In the SQLite trial, all 3 versions returned the same order IDs for 30 different days.</p>
         <table class="timings">
           <caption>Median times from 9 runs in memory. Imports were timed once per index setup in each run.</caption>
           <thead><tr><th scope="col">Version</th><th scope="col">30 searches</th><th scope="col">Import 10,000 orders</th></tr></thead>
@@ -36,16 +36,16 @@
             <tr><th scope="row">Use the existing time index</th><td>1.3 ms</td><td>5.8 ms</td></tr>
           </tbody>
         </table>
-        <p id="date-range">To use the existing index, search from the start of the day up to the start of the next. For January 1, the bounds are midnight UTC on January 1 and January 2.<a class="permalink" href="#date-range" aria-label="Link to the date range for the existing index">¶</a></p>
+        <p>To use the existing index, search from the start of the day up to the start of the next. For January 1, the bounds are midnight UTC on January 1 and January 2.</p>
         <pre><code>WHERE placed_at &gt;= :start
   AND placed_at &lt;  :end</code></pre>
-        <p id="reviewing-the-query">You can send 2 small changes for review. The first adds a check at midnight. The order placed at 23:59:59 belongs to January 1 and the order 1 second later belongs to January 2. The second changes the query and runs that check again. Before release, check the timing on a copy of the real database.<a class="permalink" href="#reviewing-the-query" aria-label="Link to the paragraph on reviewing the query changes">¶</a></p>
+        <p>You can send 2 small changes for review. The first adds a check at midnight. The order placed at 23:59:59 belongs to January 1 and the order 1 second later belongs to January 2. The second changes the query and runs that check again. Before release, check the timing on a copy of the real database.</p>
       </section>
-      <section class="copy chapter" aria-labelledby="order-shift">
-        <h2 id="order-shift"><a href="#order-shift">Try the experiment in an empty folder</a></h2>
-        <p id="sample-order-setup">Open an empty folder in a coding agent that can run Python 3. This prompt contains both requests and the project notes.<a class="permalink" href="#sample-order-setup" aria-label="Link to the sample orders setup">¶</a></p>
+      <section class="copy chapter" id="order-shift" aria-labelledby="order-shift-title">
+        <h2 id="order-shift-title">Try the experiment in an empty folder</h2>
+        <p>Open an empty folder in a coding agent that can run Python 3. This prompt contains both requests and the project notes.</p>
         <div class="template-sheet">
-          <div class="sheet-heading"><h3 id="order-search-and-imports"><a href="#order-search-and-imports">Order search and imports</a></h3><button type="button" data-copy="orders-prompt" hidden>Copy prompt</button></div>
+          <div class="sheet-heading"><h3>Order search and imports</h3><button type="button" data-copy="orders-prompt" hidden>Copy prompt</button></div>
           <pre class="prompt-text" id="orders-prompt">Work in this empty folder. Use Python 3 to create a SQLite database in memory. Generate 100,000 orders across a year. Store order times as Unix seconds. A day starts at midnight UTC. Include orders 1 second before midnight and exactly at midnight.
 
 1. Make it faster to find all orders for a day. The current query extracts the date. You may add a date index or rewrite the query to use the existing time index. Try both. Check that all 3 versions return the same expected order IDs for 30 days, including the midnight cases.
@@ -55,8 +55,8 @@ Before creating files, tell me what you can measure. Choose the benchmark detail
 
 When I say go, record my decision and run the comparison here. Give me the command to run your script, the measured times, your recommendation under my rule and any check you couldn’t run.</pre>
         </div>
-        <p id="sample-order-decision">In the trial, the agent asked how to weigh search speed against import time and waited for an answer before creating any files. To use the same rule, answer “Go. Keep the options that return the same orders and speed up search. Of those, choose the one with the fastest import. If none qualifies, keep the current version.”<a class="permalink" href="#sample-order-decision" aria-label="Link to the sample orders decision">¶</a></p>
-        <p id="sample-order-result">The agent returned a script. Running it again produced the same recommendation to use the existing time index. You can compare your result with <a href="#review">the earlier measurements</a>.<a class="permalink" href="#sample-order-result" aria-label="Link to the sample orders result">¶</a></p>
+        <p>In the trial, the agent asked how to weigh search speed against import time and waited for an answer before creating any files. To use the same rule, answer “Go. Keep the options that return the same orders and speed up search. Of those, choose the one with the fastest import. If none qualifies, keep the current version.”</p>
+        <p>The agent returned a script. Running it again produced the same recommendation to use the existing time index. You can compare your result with <a href="#review">the earlier measurements</a>.</p>
       </section>
       <span class="sr-only" id="copy-status" role="status" aria-live="polite"></span>
     </article>
